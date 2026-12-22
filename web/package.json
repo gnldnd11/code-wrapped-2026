@@ -1,0 +1,30 @@
+{
+  "name": "code-wrapped-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "개발자 연말 리캡 웹앱. 분석은 브라우저 안에서만, 서버는 토큰 교환만 한다.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --port 5178 --strictPort",
+    "build": "vite build && node scripts/check-leak.mjs",
+    "preview": "vite preview --port 5178 --strictPort",
+    "test": "node --test test/",
+    "check:leak": "node scripts/check-leak.mjs"
+  },
+  "dependencies": {
+    "@fontsource/black-han-sans": "^5.3.1",
+    "@fontsource/gowun-batang": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/noto-sans-kr": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.15",
+    "preact-render-to-string": "^6.8.4",
+    "vite": "^8.4.5"
+  }
+}

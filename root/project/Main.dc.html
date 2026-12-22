@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Code Wrapped 2026</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Black+Han+Sans&amp;family=Gowun+Batang:wght@700&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+.num{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.04em}
+.tap{position:absolute;top:56px;bottom:0;background:transparent;border:0;padding:0;cursor:pointer}
+.btn{display:block;width:100%;min-height:56px;border-radius:999px;border:0;font:700 17px 'Noto Sans KR',sans-serif;cursor:pointer}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:up .5s ease-out both}
+@keyframes bl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes br{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.band{position:absolute;left:-50%;width:200%;overflow:hidden;display:flex;align-items:center;pointer-events:none}
+.belt{display:flex;flex:none;white-space:nowrap;font-family:'Space Grotesk','Noto Sans KR',monospace;font-weight:700}
+.belt span{padding-right:32px}
+.bl{animation:bl 26s linear infinite}.br{animation:br 30s linear infinite}
+.bl.slow{animation-duration:48s}.br.slow{animation-duration:54s}
+@keyframes blink{50%{opacity:0}}.cur{animation:blink 1s steps(1) infinite}
+@keyframes gl{0%{transform:none;filter:none}8%{transform:translate(-7px,2px) skewX(10deg);clip-path:inset(8% 0 62% 0)}16%{transform:translate(6px,-3px);clip-path:inset(42% 0 22% 0);filter:hue-rotate(90deg)}24%{transform:translate(-4px,0) skewX(-14deg);clip-path:inset(70% 0 4% 0)}32%{transform:none;clip-path:inset(0);filter:invert(1)}40%{filter:none;transform:translate(9px,0)}48%{transform:translate(-9px,0);filter:hue-rotate(-90deg)}60%{transform:none;filter:none}80%{transform:scaleY(.01);filter:brightness(4)}100%{transform:scale(0,.002);filter:brightness(6)}}
+.gl{animation:gl .8s linear forwards}
+.term{scrollbar-width:thin;scrollbar-color:#2A2A2A transparent}.term::-webkit-scrollbar{width:4px}.term::-webkit-scrollbar-thumb{background:#2A2A2A;border-radius:2px}
+@keyframes peek{0%,100%{transform:translateY(100%)}15%,50%{transform:translateY(0)}58%{transform:translateY(0) rotate(-10deg)}66%{transform:translateY(0) rotate(6deg)}72%{transform:translateY(0) rotate(0)}86%{transform:translateY(100%)}}
+.peek{animation:peek 4.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes eyeb{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.eye{animation:eyeb 2.6s infinite}
+.cl{transform-origin:left;transition:transform .28s cubic-bezier(.7,0,.3,1)}
+.slam{animation:slam .42s cubic-bezier(.8,0,.1,1) both}@keyframes slam{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0)}}
+@keyframes zup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}.zup{animation:zup .5s cubic-bezier(.2,.9,.2,1) both}
+@keyframes zpop{from{transform:scale(0)}to{transform:none}}.zpop{transform-origin:0 100%;animation:zpop .25s cubic-bezier(.3,1.6,.5,1) both}
+@media (prefers-reduced-motion: reduce){.zup,.zgrow,.zdrop,.zpop{animation:none}}
+@keyframes zshow{from{opacity:0}to{opacity:1}}.zshow{animation:zshow .3s ease-out both}
+@keyframes zsway{0%,100%{transform:rotate(-2deg)}25%{transform:rotate(4deg)}50%{transform:rotate(-5deg)}75%{transform:rotate(1deg)}}.zsway{transform:rotate(-2deg);transform-origin:50% 0;animation:zsway .9s ease-in-out 1.2s both}
+@keyframes zhide{from{opacity:1}to{opacity:0}}.zhide{opacity:0;animation:zhide .01s linear 1.2s both}
+@keyframes zflash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}.zflash{opacity:0;animation:zflash .5s ease-out 1.15s both}
+@media (prefers-reduced-motion: reduce){.zshow,.zsway,.zhide,.zflash{animation:none}}
+.sl{position:absolute;inset:0;overflow:hidden;box-sizing:border-box}
+.sw{position:absolute;inset:0;z-index:5;pointer-events:none;transform:translateY(-101%);animation:sw .6s cubic-bezier(.7,0,.2,1) both}@keyframes sw{from{transform:translateY(0)}}
+.m{display:block;overflow:hidden;padding-bottom:.06em}
+.wu{display:inline-block;animation:wu .7s cubic-bezier(.2,.9,.2,1) both}@keyframes wu{from{transform:translateY(110%)}}
+.fi{animation:fi .8s ease-out both}@keyframes fi{from{opacity:0}}
+.pt,.pk{display:inline-block;line-height:1;padding:.17em .16em .07em;background-repeat:no-repeat;background-size:100% 100%;animation:pt .5s ease-out both}
+.pt{background-image:linear-gradient(var(--ac,#2EE66B),var(--ac,#2EE66B));color:#0A0A0A}.pk{background-image:linear-gradient(#0A0A0A,#0A0A0A);color:var(--ac,#2EE66B)}
+@keyframes pt{from{background-size:0% 100%}}
+.gx{transform-origin:left;animation:gx 1s cubic-bezier(.2,.9,.2,1) both}@keyframes gx{from{transform:scaleX(0)}}
+.gy{transform-origin:bottom;animation:gy .9s cubic-bezier(.2,.9,.2,1) both}@keyframes gy{from{transform:scaleY(0)}}
+.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(0)}}
+.drop{animation:drop .9s cubic-bezier(.3,1.5,.5,1) both}@keyframes drop{from{transform:translateY(-160%) rotate(-18deg);opacity:0}}
+.stg{-webkit-text-stroke:3px #2EE66B;color:transparent}.stw{-webkit-text-stroke:2px #FFFFFF;color:transparent}.stk{-webkit-text-stroke:3px #0A0A0A;color:transparent}
+.strike{position:relative;display:inline-block}.strike::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:7px;background:#2EE66B;transform-origin:left;animation:gx .45s ease-out both;animation-delay:1.6s}
+.typ{animation:typ .7s steps(6) both}.rb{box-shadow:0 12px 0 #147A37;transition:transform .09s,box-shadow .09s;animation:rb 1.1s cubic-bezier(.3,0,.4,1) 1.2s infinite}.rb.on,.rb:active{transform:translateY(12px);box-shadow:0 0 0 #147A37;animation:none}@keyframes rb{0%,60%,100%{transform:none;box-shadow:0 12px 0 #147A37}75%{transform:translateY(-8px);box-shadow:0 20px 0 #147A37}88%{transform:translateY(4px);box-shadow:0 8px 0 #147A37}}.rb:focus-visible{outline:3px solid #FFFFFF;outline-offset:4px}
+@media (prefers-reduced-motion: reduce){.rb{animation:none;transition:none}}
+.stg,.stw{transition:color .35s ease-out,-webkit-text-stroke-color .35s}.stg.fl,.stw.fl{color:#2EE66B;-webkit-text-stroke-color:#2EE66B}
+@media (prefers-reduced-motion: reduce){.stg,.stw{transition:none}}
+@keyframes typ{from{clip-path:inset(0 100% 0 0)}}
+.prt{animation:prt 1.8s cubic-bezier(.3,.7,.3,1) both}@keyframes prt{from{transform:translateY(-100%)}}
+.mq{display:flex;flex:none;white-space:nowrap;animation:bl 16s linear infinite}
+@media (prefers-reduced-motion: reduce){.slam{animation:none}.cl{transition:none}.rise,.bl,.br,.cur,.gl,.peek,.eye,.sw,.wu,.fi,.pt,.pk,.gx,.gy,.pop,.drop,.strike::after,.typ,.prt,.mq{animation:none}}
+.r7run{transform:translate(var(--ex),var(--ey)) scale(var(--es));animation:r7run 3.2s cubic-bezier(.4,.1,.5,1) .5s both}@keyframes r7run{0%,12%{transform:translate(var(--sx),var(--sy)) scale(1)}45%{transform:translate(var(--ax),var(--ay)) scale(var(--as))}75%{transform:translate(var(--bx),var(--by)) scale(var(--bs))}100%{transform:translate(var(--ex),var(--ey)) scale(var(--es))}}
+.r7trl{clip-path:var(--pe);animation:r7trl 3.2s cubic-bezier(.4,.1,.5,1) .5s both}@keyframes r7trl{0%,12%{clip-path:var(--p0)}45%{clip-path:var(--pa)}75%{clip-path:var(--pb)}100%{clip-path:var(--pe)}}
+@keyframes r7bob{0%,100%{transform:none}50%{transform:translateY(-3px)}}.r7bob{animation:r7bob .13s ease-in-out .88s 22}
+@keyframes r7jmp{0%,100%{transform:none}35%{transform:translateY(-9px)}}.r7win{animation:r7bob .13s ease-in-out .88s 22,r7jmp .7s cubic-bezier(.3,0,.4,1) 3.9s infinite}
+@keyframes r7lg{0%,100%{transform:none}50%{transform:translateY(-6px) scaleY(.76)}}.r7lgA{animation:r7lg .26s ease-in-out .88s 11}.r7lgB{animation:r7lg .26s ease-in-out 1.01s 11}
+@keyframes r7am{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-20deg)}}.r7amA{animation:r7am .26s ease-in-out .88s 11}.r7amB{animation:r7am .26s ease-in-out 1.01s 11}
+@keyframes r7up{from{transform:none}}.r7upA{animation:r7up .35s cubic-bezier(.3,1.4,.5,1) 3.7s both,r7am .26s ease-in-out .88s 11}.r7upB{animation:r7up .35s cubic-bezier(.3,1.4,.5,1) 3.7s both,r7am .26s ease-in-out 1.01s 11}
+@keyframes r7tp{from{transform:none;opacity:1}}.r7tp{opacity:0;animation:r7tp .5s cubic-bezier(.3,0,.6,1) 3.58s both}
+@keyframes r7fd{from{opacity:0}}.r7fd{animation:r7fd .3s ease-out both}
+@keyframes r7fl{0%{opacity:0}8%{opacity:.9}100%{opacity:0}}.r7fl{opacity:0;animation:r7fl .9s ease-out 3.6s both}
+@keyframes r7cf{0%{transform:none;opacity:1}100%{transform:translateY(900px) rotate(900deg);opacity:1}}.r7cf{opacity:0;animation:r7cf 2.6s linear both}
+@media (prefers-reduced-motion: reduce){.r7run,.r7trl,.r7bob,.r7win,.r7lgA,.r7lgB,.r7amA,.r7amB,.r7upA,.r7upB,.r7tp,.r7fd,.r7fl,.r7cf{animation:none}}
+@keyframes r8gf{from{opacity:0}}.r8gf{animation:r8gf .25s ease-out both}
+@keyframes r8dm{from{opacity:1}}.r8dm{opacity:.16;animation:r8dm .4s ease-out 2.5s both}
+@keyframes r8hg{0%{transform:none}60%{transform:scale(1.75)}100%{transform:scale(1.6)}}.r8hg{transform:scale(1.6);animation:r8hg .45s cubic-bezier(.3,1.4,.5,1) 2.75s both}
+@keyframes r8ir{from{clip-path:circle(0px at var(--cx) var(--cy))}}.r8ir{clip-path:circle(1000px at var(--cx) var(--cy));animation:r8ir .5s cubic-bezier(.7,0,.3,1) 3.4s both}
+@keyframes r8pu{from{transform:translateY(100%)}}.r8pu{animation:r8pu .5s cubic-bezier(.2,.9,.2,1) 3.95s both}
+@keyframes r8hd{from{opacity:0;transform:translateY(20px)}}.r8hd{animation:r8hd .4s ease-out 4.1s both}
+@keyframes r8tr{0%{transform:none}100%{transform:translate(-60px,-1000px) rotate(-28deg)}}.r8tr{transform:translate(-60px,-1000px) rotate(-28deg);transform-origin:20% 0;animation:r8tr .5s cubic-bezier(.55,0,.8,.4) both}
+@keyframes r8ln{from{transform:scaleX(0)}}.r8ln{transform-origin:0 50%;animation:r8ln .5s ease-out 5.25s both}
+@keyframes r8sg{from{transform:scaleY(0)}}.r8sg{transform-origin:50% 100%;animation:r8sg .7s cubic-bezier(.2,.9,.2,1) 5.6s both}
+@keyframes r8sp{0%{transform:scaleY(0)}70%{transform:scaleY(1.08)}100%{transform:none}}.r8sp{transform-origin:50% 100%;animation:r8sp .6s cubic-bezier(.3,1.2,.5,1) 6.05s both}
+@keyframes r8mk{from{opacity:0;transform:translateY(-10px)}}.r8mk{animation:r8mk .3s ease-out 6.5s both}
+@media (prefers-reduced-motion: reduce){.r8gf,.r8dm,.r8hg,.r8ir,.r8pu,.r8hd,.r8tr,.r8ln,.r8sg,.r8sp,.r8mk{animation:none}}
+@keyframes s9bmL{0.0%{transform:rotate(0deg);}20.83%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:rotate(21deg);animation-timing-function:ease-in-out;}29.58%{transform:rotate(18.5deg);animation-timing-function:ease-in-out;}32.29%{transform:rotate(20deg);}62.5%{transform:rotate(20deg);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.08%{transform:rotate(4deg);animation-timing-function:linear;}81.25%{transform:rotate(2deg);animation-timing-function:cubic-bezier(.55,0,.6,1);}92.71%{transform:rotate(-21deg);animation-timing-function:ease-in-out;}95.21%{transform:rotate(-18.5deg);animation-timing-function:ease-in-out;}97.92%{transform:rotate(-20deg);}100.0%{transform:rotate(-20deg);}}
+@keyframes s9prL{0.0%{transform:translate(0.0px,0.0px);}20.83%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:translate(-7.64px,41.21px);animation-timing-function:ease-in-out;}29.58%{transform:translate(-5.94px,36.49px);animation-timing-function:ease-in-out;}32.29%{transform:translate(-6.94px,39.33px);}62.5%{transform:translate(-6.94px,39.33px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.08%{transform:translate(-0.28px,8.02px);animation-timing-function:linear;}81.25%{transform:translate(-0.07px,4.01px);animation-timing-function:cubic-bezier(.55,0,.6,1);}92.71%{transform:translate(-7.64px,-41.21px);animation-timing-function:ease-in-out;}95.21%{transform:translate(-5.94px,-36.49px);animation-timing-function:ease-in-out;}97.92%{transform:translate(-6.94px,-39.33px);}100.0%{transform:translate(-6.94px,-39.33px);}}
+@keyframes s9plL{0.0%{transform:translate(0.0px,0.0px);}20.83%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:translate(7.64px,-41.21px);animation-timing-function:ease-in-out;}29.58%{transform:translate(5.94px,-36.49px);animation-timing-function:ease-in-out;}32.29%{transform:translate(6.94px,-39.33px);}62.5%{transform:translate(6.94px,-39.33px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.08%{transform:translate(0.28px,-8.02px);animation-timing-function:linear;}81.25%{transform:translate(0.07px,-4.01px);animation-timing-function:cubic-bezier(.55,0,.6,1);}92.71%{transform:translate(7.64px,41.21px);animation-timing-function:ease-in-out;}95.21%{transform:translate(5.94px,36.49px);animation-timing-function:ease-in-out;}97.92%{transform:translate(6.94px,39.33px);}100.0%{transform:translate(6.94px,39.33px);}}
+.s9bmL{transform:rotate(-20deg);animation:s9bmL 4.8s both}.s9prL{transform:translate(-6.94px,-39.33px);animation:s9prL 4.8s both}.s9plL{transform:translate(6.94px,39.33px);animation:s9plL 4.8s both}
+@keyframes s9bmR{0.0%{transform:rotate(0deg);}20.83%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:rotate(21deg);animation-timing-function:ease-in-out;}29.58%{transform:rotate(18.5deg);animation-timing-function:ease-in-out;}32.29%{transform:rotate(20deg);}62.5%{transform:rotate(20deg);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.71%{transform:rotate(8deg);animation-timing-function:cubic-bezier(.5,0,.7,.4);}78.12%{transform:rotate(21deg);animation-timing-function:ease-in-out;}80.62%{transform:rotate(18.5deg);animation-timing-function:ease-in-out;}83.33%{transform:rotate(20deg);}100.0%{transform:rotate(20deg);}}
+@keyframes s9prR{0.0%{transform:translate(0.0px,0.0px);}20.83%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:translate(-7.64px,41.21px);animation-timing-function:ease-in-out;}29.58%{transform:translate(-5.94px,36.49px);animation-timing-function:ease-in-out;}32.29%{transform:translate(-6.94px,39.33px);}62.5%{transform:translate(-6.94px,39.33px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.71%{transform:translate(-1.12px,16.0px);animation-timing-function:cubic-bezier(.5,0,.7,.4);}78.12%{transform:translate(-7.64px,41.21px);animation-timing-function:ease-in-out;}80.62%{transform:translate(-5.94px,36.49px);animation-timing-function:ease-in-out;}83.33%{transform:translate(-6.94px,39.33px);}100.0%{transform:translate(-6.94px,39.33px);}}
+@keyframes s9plR{0.0%{transform:translate(0.0px,0.0px);}20.83%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:translate(7.64px,-41.21px);animation-timing-function:ease-in-out;}29.58%{transform:translate(5.94px,-36.49px);animation-timing-function:ease-in-out;}32.29%{transform:translate(6.94px,-39.33px);}62.5%{transform:translate(6.94px,-39.33px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.71%{transform:translate(1.12px,-16.0px);animation-timing-function:cubic-bezier(.5,0,.7,.4);}78.12%{transform:translate(7.64px,-41.21px);animation-timing-function:ease-in-out;}80.62%{transform:translate(5.94px,-36.49px);animation-timing-function:ease-in-out;}83.33%{transform:translate(6.94px,-39.33px);}100.0%{transform:translate(6.94px,-39.33px);}}
+.s9bmR{transform:rotate(20deg);animation:s9bmR 4.8s both}.s9prR{transform:translate(-6.94px,39.33px);animation:s9prR 4.8s both}.s9plR{transform:translate(6.94px,-39.33px);animation:s9plR 4.8s both}
+@keyframes s9bmE{0.0%{transform:rotate(0deg);}20.83%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:rotate(21deg);animation-timing-function:ease-in-out;}29.58%{transform:rotate(18.5deg);animation-timing-function:ease-in-out;}32.29%{transform:rotate(20deg);}62.5%{transform:rotate(20deg);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.71%{transform:rotate(-6deg);animation-timing-function:ease-in-out;}72.92%{transform:rotate(4deg);animation-timing-function:ease-in-out;}78.12%{transform:rotate(-2deg);animation-timing-function:ease-in-out;}83.33%{transform:rotate(1deg);animation-timing-function:ease-in-out;}88.54%{transform:rotate(0deg);}100.0%{transform:rotate(0deg);}}
+@keyframes s9prE{0.0%{transform:translate(0.0px,0.0px);}20.83%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:translate(-7.64px,41.21px);animation-timing-function:ease-in-out;}29.58%{transform:translate(-5.94px,36.49px);animation-timing-function:ease-in-out;}32.29%{transform:translate(-6.94px,39.33px);}62.5%{transform:translate(-6.94px,39.33px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.71%{transform:translate(-0.63px,-12.02px);animation-timing-function:ease-in-out;}72.92%{transform:translate(-0.28px,8.02px);animation-timing-function:ease-in-out;}78.12%{transform:translate(-0.07px,-4.01px);animation-timing-function:ease-in-out;}83.33%{transform:translate(-0.02px,2.01px);animation-timing-function:ease-in-out;}88.54%{transform:translate(0.0px,0.0px);}100.0%{transform:translate(0.0px,0.0px);}}
+@keyframes s9plE{0.0%{transform:translate(0.0px,0.0px);}20.83%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}27.08%{transform:translate(7.64px,-41.21px);animation-timing-function:ease-in-out;}29.58%{transform:translate(5.94px,-36.49px);animation-timing-function:ease-in-out;}32.29%{transform:translate(6.94px,-39.33px);}62.5%{transform:translate(6.94px,-39.33px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}67.71%{transform:translate(0.63px,12.02px);animation-timing-function:ease-in-out;}72.92%{transform:translate(0.28px,-8.02px);animation-timing-function:ease-in-out;}78.12%{transform:translate(0.07px,4.01px);animation-timing-function:ease-in-out;}83.33%{transform:translate(0.02px,-2.01px);animation-timing-function:ease-in-out;}88.54%{transform:translate(0.0px,0.0px);}100.0%{transform:translate(0.0px,0.0px);}}
+.s9bmE{transform:rotate(0deg);animation:s9bmE 4.8s both}.s9prE{transform:translate(0.0px,0.0px);animation:s9prE 4.8s both}.s9plE{transform:translate(0.0px,0.0px);animation:s9plE 4.8s both}
+@keyframes s9bmO{0.0%{transform:rotate(0deg);}33.33%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.2,.8,.3,1);}39.58%{transform:rotate(-21deg);animation-timing-function:ease-in-out;}42.08%{transform:rotate(-18.5deg);animation-timing-function:ease-in-out;}44.79%{transform:rotate(-20deg);}100.0%{transform:rotate(-20deg);}}
+@keyframes s9prO{0.0%{transform:translate(0.0px,0.0px);}33.33%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}39.58%{transform:translate(-7.64px,-41.21px);animation-timing-function:ease-in-out;}42.08%{transform:translate(-5.94px,-36.49px);animation-timing-function:ease-in-out;}44.79%{transform:translate(-6.94px,-39.33px);}100.0%{transform:translate(-6.94px,-39.33px);}}
+@keyframes s9plO{0.0%{transform:translate(0.0px,0.0px);}33.33%{transform:translate(0.0px,0.0px);animation-timing-function:cubic-bezier(.2,.8,.3,1);}39.58%{transform:translate(7.64px,41.21px);animation-timing-function:ease-in-out;}42.08%{transform:translate(5.94px,36.49px);animation-timing-function:ease-in-out;}44.79%{transform:translate(6.94px,39.33px);}100.0%{transform:translate(6.94px,39.33px);}}
+.s9bmO{transform:rotate(-20deg);animation:s9bmO 4.8s both}.s9prO{transform:translate(-6.94px,-39.33px);animation:s9prO 4.8s both}.s9plO{transform:translate(6.94px,39.33px);animation:s9plO 4.8s both}
+@keyframes s9dp{0%{transform:translateY(-640px);animation-timing-function:cubic-bezier(.55,0,1,.45)}78%{transform:translateY(0);animation-timing-function:ease-out}86%{transform:scale(1.06,.9)}100%{transform:none}}.s9dp{transform-origin:50% 100%;animation:s9dp .5s both}
+@keyframes s9nm{from{opacity:0;transform:translateY(12px)}}.s9nm{animation:s9nm .4s ease-out both}
+@media (prefers-reduced-motion: reduce){.s9bmL,.s9prL,.s9plL,.s9bmR,.s9prR,.s9plR,.s9bmE,.s9prE,.s9plE,.s9bmO,.s9prO,.s9plO,.s9dp,.s9nm{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: {{bg}}; color: {{fg}}; font-family: 'Noto Sans KR', sans-serif; box-sizing: border-box">
+
+<sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none" aria-hidden="true">
+<div class="band" style="top: -120px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt br" style="animation-duration: 40s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>sleep(3000) // 이거 있어야 됨 — it works on my machine — git commit -m "안 되는데 왜 안 되는지 모름" — git commit -m "ㅁㄴㅇㄹ" — SELECT * FROM 야근 WHERE 퇴근 IS NULL; — if (weekend) return; — git commit -m "잠깐만" — console.log("왜 돼?") — git commit -m "아까 그거" — git commit -m "fix fix" — </span><span>sleep(3000) // 이거 있어야 됨 — it works on my machine — git commit -m "안 되는데 왜 안 되는지 모름" — git commit -m "ㅁㄴㅇㄹ" — SELECT * FROM 야근 WHERE 퇴근 IS NULL; — if (weekend) return; — git commit -m "잠깐만" — console.log("왜 돼?") — git commit -m "아까 그거" — git commit -m "fix fix" — </span></div></div>
+<div class="band" style="top: -44px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt bl" style="animation-duration: 43s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>if (weekend) return; — rm -rf node_modules &amp;&amp; npm install — git push origin dev — git commit -m "fix fix" — git commit -m "잠깐만" — console.log("왜 돼?") — git commit -m "최종" — git commit -m "금요일 6시 배포" — // 건드리지 마시오 — it works on my machine — </span><span>if (weekend) return; — rm -rf node_modules &amp;&amp; npm install — git push origin dev — git commit -m "fix fix" — git commit -m "잠깐만" — console.log("왜 돼?") — git commit -m "최종" — git commit -m "금요일 6시 배포" — // 건드리지 마시오 — it works on my machine — </span></div></div>
+<div class="band" style="top: 32px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt br" style="animation-duration: 46s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>git commit -m "잠깐만" — git commit -m "되는데 왜 되는지 모름" — git commit -m "asdf" — console.log("여기까지 옴") — git commit -m "진짜최종" — // TODO: 나중에 고침 — catch (e) { /* 무시 */ } — console.log("왜 돼?") — git commit -m "최종" — git commit -m "fix fix" — </span><span>git commit -m "잠깐만" — git commit -m "되는데 왜 되는지 모름" — git commit -m "asdf" — console.log("여기까지 옴") — git commit -m "진짜최종" — // TODO: 나중에 고침 — catch (e) { /* 무시 */ } — console.log("왜 돼?") — git commit -m "최종" — git commit -m "fix fix" — </span></div></div>
+<div class="band" style="top: 108px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt bl" style="animation-duration: 49s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>sleep(3000) // 이거 있어야 됨 — catch (e) { /* 무시 */ } — git commit -m "최종" — rm -rf node_modules &amp;&amp; npm install — if (weekend) return; — git merge origin/dev — git push origin dev — git commit -m "테스트는 운영에서" — git commit -m "fix" — git commit -m "진짜 fix" — </span><span>sleep(3000) // 이거 있어야 됨 — catch (e) { /* 무시 */ } — git commit -m "최종" — rm -rf node_modules &amp;&amp; npm install — if (weekend) return; — git merge origin/dev — git push origin dev — git commit -m "테스트는 운영에서" — git commit -m "fix" — git commit -m "진짜 fix" — </span></div></div>
+<div class="band" style="top: 184px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt br" style="animation-duration: 52s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>git commit -m "롤백의 롤백" — git commit -m "최최최종" — git stash pop # 어디 갔지 — console.log("여기까지 옴") — git merge origin/dev — rm -rf node_modules &amp;&amp; npm install — git commit -m "진짜최종" — // 건드리지 마시오 — catch (e) { /* 무시 */ } — git commit -m "asdf" — </span><span>git commit -m "롤백의 롤백" — git commit -m "최최최종" — git stash pop # 어디 갔지 — console.log("여기까지 옴") — git merge origin/dev — rm -rf node_modules &amp;&amp; npm install — git commit -m "진짜최종" — // 건드리지 마시오 — catch (e) { /* 무시 */ } — git commit -m "asdf" — </span></div></div>
+<div class="band" style="top: 260px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt bl" style="animation-duration: 55s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>// TODO: 나중에 고침 — rm -rf node_modules &amp;&amp; npm install — // 건드리지 마시오 — ./gradlew test — git commit -m "아까 그거" — console.log("여기까지 옴") — console.log("왜 돼?") — git commit -m "잠깐만" — git merge origin/dev — sleep(3000) // 이거 있어야 됨 — </span><span>// TODO: 나중에 고침 — rm -rf node_modules &amp;&amp; npm install — // 건드리지 마시오 — ./gradlew test — git commit -m "아까 그거" — console.log("여기까지 옴") — console.log("왜 돼?") — git commit -m "잠깐만" — git merge origin/dev — sleep(3000) // 이거 있어야 됨 — </span></div></div>
+<div class="band" style="top: 336px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt br" style="animation-duration: 58s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>git commit -m "fix fix" — git commit -m "안 되는데 왜 안 되는지 모름" — Revert "Revert "fix"" — it works on my machine — git push origin dev — git commit -m "최최종" — git commit -m "일단 커밋" — git stash pop # 어디 갔지 — // TODO: 나중에 고침 — git commit -m "아까 그거" — </span><span>git commit -m "fix fix" — git commit -m "안 되는데 왜 안 되는지 모름" — Revert "Revert "fix"" — it works on my machine — git push origin dev — git commit -m "최최종" — git commit -m "일단 커밋" — git stash pop # 어디 갔지 — // TODO: 나중에 고침 — git commit -m "아까 그거" — </span></div></div>
+<div class="band" style="top: 412px; height: 44px; transform: rotate(-20deg); background: #2EE66B; "><div class="belt bl" style="animation-duration: 26s; font-size: 18px; color: #000; opacity: 1"><span>// 건드리지 마시오 — catch (e) { /* 무시 */ } — git commit -m "진짜진짜최종_수정본" — it works on my machine — git commit -m "금요일 6시 배포" — git commit -m "안 되는데 왜 안 되는지 모름" — git commit -m "되는데 왜 되는지 모름" — git stash pop # 어디 갔지 — ./gradlew test — git commit -m "테스트는 운영에서" — </span><span>// 건드리지 마시오 — catch (e) { /* 무시 */ } — git commit -m "진짜진짜최종_수정본" — it works on my machine — git commit -m "금요일 6시 배포" — git commit -m "안 되는데 왜 안 되는지 모름" — git commit -m "되는데 왜 되는지 모름" — git stash pop # 어디 갔지 — ./gradlew test — git commit -m "테스트는 운영에서" — </span></div></div>
+<div class="band" style="top: 488px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt br" style="animation-duration: 64s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>git commit -m "잠깐만" — git commit -m "진짜 fix" — git commit -m "진짜최종" — git commit -m "테스트는 운영에서" — git commit -m "최최종" — git commit -m "asdf" — git commit -m "금요일 6시 배포" — git commit -m "롤백의 롤백" — Revert "Revert "fix"" — git commit -m "일단 커밋" — </span><span>git commit -m "잠깐만" — git commit -m "진짜 fix" — git commit -m "진짜최종" — git commit -m "테스트는 운영에서" — git commit -m "최최종" — git commit -m "asdf" — git commit -m "금요일 6시 배포" — git commit -m "롤백의 롤백" — Revert "Revert "fix"" — git commit -m "일단 커밋" — </span></div></div>
+<div class="band" style="top: 564px; height: 44px; transform: rotate(-20deg); background: #141414; border-top: 1.5px solid #2EE66B; border-bottom: 1.5px solid #2EE66B"><div class="belt bl" style="animation-duration: 30s; font-size: 18px; color: #2EE66B; opacity: 1"><span>// TODO: 나중에 고침 — rm -rf node_modules &amp;&amp; npm install — git commit -m "ㅁㄴㅇㄹ" — git commit -m "진짜최종" — catch (e) { /* 무시 */ } — Co-Authored-By: Claude — console.log("왜 돼?") — Revert "Revert "fix"" — git commit -m "롤백의 롤백" — git commit -m "최최최종" — </span><span>// TODO: 나중에 고침 — rm -rf node_modules &amp;&amp; npm install — git commit -m "ㅁㄴㅇㄹ" — git commit -m "진짜최종" — catch (e) { /* 무시 */ } — Co-Authored-By: Claude — console.log("왜 돼?") — Revert "Revert "fix"" — git commit -m "롤백의 롤백" — git commit -m "최최최종" — </span></div></div>
+<div class="band" style="top: 640px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt br" style="animation-duration: 70s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>git stash pop # 어디 갔지 — ./gradlew test — git commit -m "WIP" — git commit -m "진짜진짜최종_수정본" — git merge origin/dev — git commit -m "최최최종" — git commit -m "fix fix" — console.log("왜 돼?") — git commit -m "ㅁㄴㅇㄹ" — git commit -m "진짜 fix" — </span><span>git stash pop # 어디 갔지 — ./gradlew test — git commit -m "WIP" — git commit -m "진짜진짜최종_수정본" — git merge origin/dev — git commit -m "최최최종" — git commit -m "fix fix" — console.log("왜 돼?") — git commit -m "ㅁㄴㅇㄹ" — git commit -m "진짜 fix" — </span></div></div>
+<div class="band" style="top: 716px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt bl" style="animation-duration: 73s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>git commit -m "최종" — if (weekend) return; — sleep(3000) // 이거 있어야 됨 — ./gradlew test — Revert "Revert "fix"" — Co-Authored-By: Claude — git commit -m "ㅁㄴㅇㄹ" — console.log("여기까지 옴") — git push origin dev — // TODO: 나중에 고침 — </span><span>git commit -m "최종" — if (weekend) return; — sleep(3000) // 이거 있어야 됨 — ./gradlew test — Revert "Revert "fix"" — Co-Authored-By: Claude — git commit -m "ㅁㄴㅇㄹ" — console.log("여기까지 옴") — git push origin dev — // TODO: 나중에 고침 — </span></div></div>
+<div class="band" style="top: 792px; height: 24px; transform: rotate(-20deg); background: transparent; "><div class="belt br" style="animation-duration: 76s; font-size: 13px; color: #2EE66B; opacity: 0.22"><span>git commit -m "일단 커밋" — git commit -m "잠깐만" — git commit -m "진짜 fix" — git commit -m "ㅁㄴㅇㄹ" — git commit -m "롤백의 롤백" — Revert "Revert "fix"" — git commit -m "asdf" — npm run build — rm -rf node_modules &amp;&amp; npm install — git commit -m "진짜진짜최종_수정본" — </span><span>git commit -m "일단 커밋" — git commit -m "잠깐만" — git commit -m "진짜 fix" — git commit -m "ㅁㄴㅇㄹ" — git commit -m "롤백의 롤백" — Revert "Revert "fix"" — git commit -m "asdf" — npm run build — rm -rf node_modules &amp;&amp; npm install — git commit -m "진짜진짜최종_수정본" — </span></div></div>
+</div>
+<div style="height: 100%; box-sizing: border-box; padding: 64px 28px 40px; display: flex; flex-direction: column; position: relative; z-index: 1">
+<div class="num" style="font-size: 132px; font-weight: 700; line-height: 0.9; margin-top: 20px; color: #2EE66B">2026</div>
+<h1 style="margin: 24px 0 0; font-size: 46px; font-weight: 900; line-height: 1.15; letter-spacing: -0.03em">연말 코드 리캡</h1>
+<div style="flex-grow: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button class="btn" style="background: #2EE66B; color: #000; display: flex; align-items: center; justify-content: center; gap: 10px" onClick="{{ beginAuth }}"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path fill="#000" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>나의 밑천 확인하기</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAuth }}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace">
+<svg width="56" height="56" viewBox="0 0 16 16" aria-hidden="true"><path fill="#FFFFFF" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+<div style="font-size: 15px; font-weight: 700; color: #FFFFFF">{{authMsg}}<span class="cur" style="color: #2EE66B">_</span></div>
+<div style="font-size: 11px; color: #8A8A8A">github.com</div>
+</div>
+<sc-if value="{{ canSkip }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="position: absolute; left: 18px; right: 18px; bottom: 22px; display: flex; flex-direction: column; gap: 12px">
+<a class="btn" href="{{installHref}}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; background: transparent; color: #FFFFFF; border: 1.5px solid #6B6B6B; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace">&gt; 설치 화면 열기_</a>
+<button class="btn" style="background: transparent; color: #FFFFFF; border: 1.5px solid #6B6B6B; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace" onClick="{{ confirmInstall }}">&gt; 설치했어요_</button>
+<button class="btn" style="background: transparent; color: #FFFFFF; border: 1.5px solid #6B6B6B; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace" onClick="{{ skipInstall }}">&gt; 공개만 보기_</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+<div class="{{glCls}}" style="height: 100%; box-sizing: border-box; padding: 28px 18px 22px; display: flex; flex-direction: column; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace; color: #FFFFFF">
+<div role="img" aria-label="2026 RECAP" style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: repeat(34, 8px); grid-auto-rows: 8px"><sc-for list="{{ bA }}" as="c" hint-placeholder-count="204"><div style="background: {{c.c}}"></div></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(40, 8px); grid-auto-rows: 8px"><sc-for list="{{ bB }}" as="c" hint-placeholder-count="240"><div style="background: {{c.c}}"></div></sc-for></div>
+</div>
+<div style="font-size: 10.5px; color: #5A5A5A; margin-top: 8px; white-space: pre">wrapped-os 2026.12 · tty/0 · {{modeTag}}</div>
+<div class="term" ref="{{ setTermEl }}" onScroll="{{ onTermScroll }}" style="flex: 1 1 0; min-height: 0; margin-top: 12px; overflow-y: auto; overflow-x: hidden">
+<sc-for list="{{ term }}" as="l" hint-placeholder-count="12">
+<div style="font-size: {{l.fs}}px; line-height: {{l.lh}}px; white-space: pre; overflow: hidden; text-overflow: ellipsis; color: {{l.c}}; background: {{l.bg}}; font-weight: {{l.w}}"><span style="color: {{l.tc}}; font-weight: 700">{{l.tag}}</span>{{l.t}}</div>
+</sc-for>
+<sc-if value="{{ showCursor }}" hint-placeholder-val="{{ true }}"><div class="cur" style="font-size: 11.5px; line-height: 17px; color: #2EE66B">█</div></sc-if>
+</div>
+<div style="display: flex; margin-top: 10px; font-size: 11px; line-height: 22px; font-weight: 700; white-space: pre">
+<span style="background: #2EE66B; color: #000; padding: 0 8px">{{phaseLabel}}</span>
+<span style="background: #1C1C1C; color: #2EE66B; padding: 0 8px; flex: 1; overflow: hidden">{{bar}} {{loadPct}}%</span>
+<span style="background: #2A2A2A; color: #FFFFFF; padding: 0 8px">{{cCommits}} commits</span>
+</div>
+<sc-if value="{{ loadDone }}" hint-placeholder-val="{{ false }}">
+<button class="btn rise" style="background: #2EE66B; color: #000; margin-top: 14px; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace" onClick="{{ openStory }}">&gt; 결과 보기_</button>
+</sc-if>
+<sc-if value="{{ loadFail }}" hint-placeholder-val="{{ false }}">
+<button class="btn rise" style="background: transparent; color: #FFFFFF; border: 1.5px solid #3A3A3A; margin-top: 14px; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace" onClick="{{ restart }}">&gt; 처음으로_</button>
+</sc-if>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 6; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div class="rise" role="alertdialog" aria-labelledby="askT" style="width: 100%; background: #0A0A0A; border: 1.5px solid #2EE66B; box-shadow: 6px 6px 0 #145A2C; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace">
+<div style="background: #2EE66B; color: #000; font-size: 11px; font-weight: 700; padding: 4px 10px; display: flex; justify-content: space-between"><span>PERMISSION REQUEST</span><span>[x]</span></div>
+<div style="padding: 20px 18px 18px">
+<div id="askT" style="font-size: 18px; font-weight: 700; color: #FFFFFF; line-height: 1.4">비공개 레포도 볼까요?</div>
+<div style="font-size: 11.5px; color: #8A8A8A; margin-top: 8px; white-space: pre">{{askPri}}</div>
+<div style="display: flex; gap: 10px; margin-top: 20px">
+<button style="flex: 1; min-height: 46px; background: #2EE66B; color: #000; border: 0; font: 700 14px 'JetBrains Mono', 'Noto Sans KR', monospace; cursor: pointer" onClick="{{ sayYes }}">&lt; Y 볼래요 &gt;</button>
+<button style="flex: 1; min-height: 46px; background: transparent; color: #FFFFFF; border: 1.5px solid #3A3A3A; font: 700 14px 'JetBrains Mono', 'Noto Sans KR', monospace; cursor: pointer" onClick="{{ sayNo }}">&lt; N 공개만 &gt;</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 16px; left: 16px; right: 16px; display: flex; gap: 4px; z-index: 7">
+<sc-for list="{{ segs }}" as="sg" hint-placeholder-count="11">
+<div style="flex: 1; height: 3px; border-radius: 2px; background: {{sg.track}}; overflow: hidden"><div style="height: 3px; width: {{sg.w}}%; background: {{sg.c}}"></div></div>
+</sc-for>
+</div>
+<div style="position: absolute; top: 34px; right: 54px; z-index: 7; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; font-weight: 700; color: {{fg}}">{{slideNo}}</div>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+<button aria-label="{{pauseLabel}}" onClick="{{ togglePause }}" style="position: absolute; top: 20px; right: 6px; width: 44px; height: 44px; z-index: 8; padding: 0; border: 0; background: transparent; color: {{fg}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="{{pauseIcon}}"></path></svg></button>
+</sc-if>
+
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<div class="sl" style="background: #0A0A0A; color: #FFFFFF">
+<div class="sw" style="background: #2EE66B"></div>
+<div style="position: absolute; top: 64px; left: -18px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 300px; line-height: 0.8; letter-spacing: -0.07em">
+<div><span style="color: #2EE66B">{{y0}}</span><span class="stg {{fillCls}}">{{y1}}</span></div>
+<div><span class="stw {{fillCls}}">{{y2}}</span><span style="color: #2EE66B">{{y3}}</span></div>
+</div>
+<button class="{{runCls}}" onClick="{{ run }}" style="position: absolute; left: 24px; right: 24px; top: 604px; height: 116px; z-index: 7; padding: 0; border: 0; border-radius: 20px; background: #2EE66B; color: #0A0A0A; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 18px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 76px; line-height: 1; letter-spacing: -0.04em"><svg width="50" height="58" viewBox="0 0 50 58" fill="currentColor" aria-hidden="true"><path d="M4 2l44 27L4 56z"></path></svg><span>RUN</span></button>
+<div style="position: absolute; left: 0; right: 0; bottom: 34px; height: 42px; background: #0A0A0A; border-top: 1px solid #2EE66B; border-bottom: 1px solid #2EE66B; overflow: hidden; display: flex; align-items: center"><div class="mq" style="font-family: 'JetBrains Mono', 'Noto Sans KR', monospace; font-size: 15px; font-weight: 700; color: #2EE66B"><span>연말 코드 리캡 · COMMIT · PUSH · REVERT · 최종 · 최최종 · 진짜최종 ·&#160;</span><span>연말 코드 리캡 · COMMIT · PUSH · REVERT · 최종 · 최최종 · 진짜최종 ·&#160;</span></div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="--ac: #5CC8FF; background: #5CC8FF; color: #0A0A0A">
+<div class="sw" style="background: #0A0A0A"></div>
+<div style="position: absolute; left: -30px; top: 86px; writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 206px; line-height: 0.84; letter-spacing: -0.06em">{{cAll}}</div>
+<div style="position: absolute; left: 178px; right: 20px; top: 104px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">COMMITS / 2026</div>
+<div style="font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 50px; line-height: 1.08; margin-top: 14px">
+<span class="m"><span class="wu" style="animation-delay: .3s">번</span></span>
+<span class="m"><span class="wu" style="animation-delay: .38s">커밋</span></span>
+<span class="m"><span class="wu" style="animation-delay: .46s">했습니다.</span></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 34px">
+<sc-for list="{{ grid59 }}" as="g" hint-placeholder-count="100">
+<div class="pop" style="aspect-ratio: 1; background: {{g.c}}; animation-delay: {{g.dl}}ms"></div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 14px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 52px; letter-spacing: -0.04em">{{p59}}%</span><span style="font-size: 15px; font-weight: 700">커밋한 날</span></div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 56px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 34px; line-height: 1.2"><span class="m"><span class="wu" style="animation-delay: 1.2s">{{t2a}}</span></span><span class="m" style="white-space: nowrap"><span class="wu" style="animation-delay: 1.9s">{{t2b}}<span class="pk" style="animation-delay: 2.4s">{{t2n}}</span>{{t2c}}</span></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="--ac: #FFE600; background: #0A0A0A; color: #FFFFFF">
+<div class="sw" style="background: #5CC8FF"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; padding: 66px 14px 0; box-sizing: border-box">
+<sc-for list="{{ code }}" as="r" hint-placeholder-count="44">
+<div class="cl" style="height: 19px; padding-left: {{r.ind}}px; display: flex; align-items: center; gap: 6px; transform: scaleX({{r.sx}}); opacity: {{r.op}}">
+<sc-for list="{{ r.seg }}" as="g" hint-placeholder-count="3"><div style="height: 10px; width: {{g.w}}px; background: {{g.c}}"></div></sc-for>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ t3nums }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; right: 0; top: 340px; height: 132px; background: {{cntBg}}; color: {{cntFg}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; letter-spacing: -0.06em; white-space: nowrap">{{cnt}}</div>
+</sc-if>
+<sc-if value="{{ beatB }}" hint-placeholder-val="{{ false }}">
+<div class="slam" style="position: absolute; inset: 0; background: #FFE600; color: #0A0A0A; overflow: hidden">
+<div style="position: absolute; left: 24px; top: 84px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 76px; line-height: 1; white-space: nowrap"><span class="m"><span class="wu" style="animation-delay: .15s">{{t3a}}</span></span></div>
+<div style="position: absolute; left: -14px; top: 176px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{t3fs}}px; line-height: 0.8; letter-spacing: -0.09em; white-space: nowrap">{{t3n}}</div>
+<div style="position: absolute; right: 24px; top: 490px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 112px; line-height: 1; white-space: nowrap"><span class="m"><span class="wu" style="animation-delay: .35s">{{t3s}}</span></span></div>
+<div style="position: absolute; left: 24px; bottom: 56px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 50px; line-height: 1.16; white-space: nowrap">
+<span class="m"><span class="wu" style="animation-delay: 1.1s"><span class="pk" style="animation-delay: 1.4s">{{t3b}}</span></span></span>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="background: {{ bg4 }}; color: {{ fg4 }}; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif">
+<div class="sw" style="background: #FFE600"></div>
+<sc-if value="{{ calling4 }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<div style="position: absolute; left: 20px; top: 66px; color: {{ col4 }}">
+<sc-for list="{{ calls4 }}" as="c" hint-placeholder-count="8"><div class="zpop" style="font-size: {{ c.fs }}px; line-height: {{ lh4 }}; white-space: nowrap; letter-spacing: -0.04em; animation-delay: {{ c.dl }}ms">{{ call4 }}</div></sc-for>
+</div>
+<div class="zup" style="position: absolute; left: 20px; top: 572px; font-size: 52px; line-height: 1.1; white-space: nowrap; animation-delay: 1.1s">이거 해줘</div>
+<div class="zup" style="position: absolute; left: 20px; top: 632px; font-size: 52px; line-height: 1.1; white-space: nowrap; animation-delay: 1.6s">아니 그거 말고</div>
+<div class="zup" style="position: absolute; left: 20px; top: 692px; font-size: 52px; line-height: 1.1; white-space: nowrap; animation-delay: 2.1s">다시 해줘</div>
+</div>
+</sc-if>
+<sc-if value="{{ award4 }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0">
+<div class="zup" style="position: absolute; left: 0; right: 0; top: 66px; text-align: center; font-size: 46px; line-height: 1.1">올해의 우수사원</div>
+<div class="zshow" style="position: absolute; inset: 0"><div class="zsway" style="position: absolute; left: 60px; top: 138px; width: 270px; height: 320px; box-sizing: border-box; border: 14px solid #E9B44C; background: #F4F1E8; padding: 12px">
+<sc-if value="{{ pk0 }}" hint-placeholder-val="{{ true }}"><svg viewBox="-2 -27 202 248" width="218" height="268" style="display: block; background: #A9CBEF" aria-hidden="true">
+<path d="M35 33H163V63H178V95H163V157H150V125H134V157H121V125H76V157H63V125H48V157H35V95H20V63H35z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"></path><path d="M35 33H163V63H178V95H163V157H150V125H134V157H121V125H76V157H63V125H48V157H35V95H20V63H35z" fill="#D37556"></path>
+<path d="M49 64L67 73L49 82M149 64L131 73L149 82" fill="none" stroke="#0A0A0A" stroke-width="6"></path>
+<path d="M80 94L99 104L118 94V108L99 104L80 108z" fill="#FFFFFF"></path><path d="M93 99h12l3 9-4 5 6 32-11 11-11-11 6-32-4-5z" fill="#24345C"></path>
+</svg></sc-if>
+<sc-if value="{{ pk1 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 220" width="218" height="268" preserveAspectRatio="xMidYMax slice" style="display: block; background: #DDF3EC" aria-hidden="true">
+<path d="M14 220C14 176 44 160 78 154L122 154C156 160 186 176 186 220z" fill="#24345C"></path>
+<path d="M76 152L100 190L124 152L112 144L88 144z" fill="#FFFFFF"></path>
+<path d="M94 160h12l5 10-5 50h-12l-5-50z" fill="#10A37F"></path>
+<path d="M76 152L62 176L82 184L96 220H88L56 172z" fill="#182443"></path><path d="M124 152L138 176L118 184L104 220H112L144 172z" fill="#182443"></path>
+<rect x="88" y="134" width="24" height="18" fill="#8E8E86"></rect>
+<svg x="34" y="12" width="132" height="132" viewBox="0 0 24 24" fill="#0A0A0A" fill-rule="evenodd"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg>
+<rect x="140" y="186" width="30" height="10" fill="#FFFFFF"></rect>
+</svg></sc-if>
+<sc-if value="{{ pk2 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 220" width="218" height="268" preserveAspectRatio="xMidYMax slice" style="display: block; background: #E3E9FF" aria-hidden="true">
+<path d="M14 220C14 176 44 160 78 154L122 154C156 160 186 176 186 220z" fill="#24345C"></path>
+<path d="M76 152L100 190L124 152L112 144L88 144z" fill="#FFFFFF"></path>
+<path d="M94 160h12l5 10-5 50h-12l-5-50z" fill="#4D6BFE"></path>
+<path d="M76 152L62 176L82 184L96 220H88L56 172z" fill="#182443"></path><path d="M124 152L138 176L118 184L104 220H112L144 172z" fill="#182443"></path>
+<rect x="88" y="134" width="24" height="18" fill="#8E8E86"></rect>
+<svg x="34" y="12" width="132" height="132" viewBox="0 0 24 24" fill="#4D6BFE" fill-rule="evenodd"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg>
+<rect x="140" y="186" width="30" height="10" fill="#FFFFFF"></rect>
+</svg></sc-if>
+<sc-if value="{{ pk3 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 220" width="218" height="268" preserveAspectRatio="xMidYMax slice" style="display: block; background: #EAF0FF" aria-hidden="true">
+<path d="M14 220C14 176 44 160 78 154L122 154C156 160 186 176 186 220z" fill="#24345C"></path>
+<path d="M76 152L100 190L124 152L112 144L88 144z" fill="#FFFFFF"></path>
+<path d="M94 160h12l5 10-5 50h-12l-5-50z" fill="#3186FF"></path>
+<path d="M76 152L62 176L82 184L96 220H88L56 172z" fill="#182443"></path><path d="M124 152L138 176L118 184L104 220H112L144 172z" fill="#182443"></path>
+<rect x="88" y="134" width="24" height="18" fill="#8E8E86"></rect>
+<svg x="34" y="12" width="132" height="132" viewBox="0 0 24 24" fill="#000000" fill-rule="evenodd"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>
+<rect x="140" y="186" width="30" height="10" fill="#FFFFFF"></rect>
+</svg></sc-if>
+<sc-if value="{{ pk4 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 220" width="218" height="268" preserveAspectRatio="xMidYMax slice" style="display: block; background: #EDE4FF" aria-hidden="true">
+<path d="M14 220C14 176 44 160 78 154L122 154C156 160 186 176 186 220z" fill="#24345C"></path>
+<path d="M76 152L100 190L124 152L112 144L88 144z" fill="#FFFFFF"></path>
+<path d="M94 160h12l5 10-5 50h-12l-5-50z" fill="#8534F3"></path>
+<path d="M76 152L62 176L82 184L96 220H88L56 172z" fill="#182443"></path><path d="M124 152L138 176L118 184L104 220H112L144 172z" fill="#182443"></path>
+<rect x="88" y="134" width="24" height="18" fill="#8E8E86"></rect>
+<svg x="34" y="12" width="132" height="132" viewBox="0 0 24 24" fill="#0A0A0A" fill-rule="evenodd"><path d="M19.245 5.364c1.322 1.36 1.877 3.216 2.11 5.817.622 0 1.2.135 1.592.654l.73.964c.21.278.323.61.323.955v2.62c0 .339-.173.669-.453.868C20.239 19.602 16.157 21.5 12 21.5c-4.6 0-9.205-2.583-11.547-4.258-.28-.2-.452-.53-.453-.868v-2.62c0-.345.113-.679.321-.956l.73-.963c.392-.517.974-.654 1.593-.654l.029-.297c.25-2.446.81-4.213 2.082-5.52 2.461-2.54 5.71-2.851 7.146-2.864h.198c1.436.013 4.685.323 7.146 2.864zm-7.244 4.328c-.284 0-.613.016-.962.05-.123.447-.305.85-.57 1.108-1.05 1.023-2.316 1.18-2.994 1.18-.638 0-1.306-.13-1.851-.464-.516.165-1.012.403-1.044.996a65.882 65.882 0 00-.063 2.884l-.002.48c-.002.563-.005 1.126-.013 1.69.002.326.204.63.51.765 2.482 1.102 4.83 1.657 6.99 1.657 2.156 0 4.504-.555 6.985-1.657a.854.854 0 00.51-.766c.03-1.682.006-3.372-.076-5.053-.031-.596-.528-.83-1.046-.996-.546.333-1.212.464-1.85.464-.677 0-1.942-.157-2.993-1.18-.266-.258-.447-.661-.57-1.108-.32-.032-.64-.049-.96-.05zm-2.525 4.013c.539 0 .976.426.976.95v1.753c0 .525-.437.95-.976.95a.964.964 0 01-.976-.95v-1.752c0-.525.437-.951.976-.951zm5 0c.539 0 .976.426.976.95v1.753c0 .525-.437.95-.976.95a.964.964 0 01-.976-.95v-1.752c0-.525.437-.951.976-.951zM7.635 5.087c-1.05.102-1.935.438-2.385.906-.975 1.037-.765 3.668-.21 4.224.405.394 1.17.657 1.995.657h.09c.649-.013 1.785-.176 2.73-1.11.435-.41.705-1.433.675-2.47-.03-.834-.27-1.52-.63-1.813-.39-.336-1.275-.482-2.265-.394zm6.465.394c-.36.292-.6.98-.63 1.813-.03 1.037.24 2.06.675 2.47.968.957 2.136 1.104 2.776 1.11h.044c.825 0 1.59-.263 1.995-.657.555-.556.765-3.187-.21-4.224-.45-.468-1.335-.804-2.385-.906-.99-.088-1.875.058-2.265.394zM12 7.615c-.24 0-.525.015-.84.044.03.16.045.336.06.526l-.001.159a2.94 2.94 0 01-.014.25c.225-.022.425-.027.612-.028h.366c.187 0 .387.006.612.028-.015-.146-.015-.277-.015-.409.015-.19.03-.365.06-.526a9.29 9.29 0 00-.84-.044z"></path></svg>
+<rect x="140" y="186" width="30" height="10" fill="#FFFFFF"></rect>
+</svg></sc-if>
+<sc-if value="{{ pk5 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 200 220" width="218" height="268" preserveAspectRatio="xMidYMax slice" style="display: block; background: #D9D9D2" aria-hidden="true">
+<path d="M14 220C14 176 44 160 78 154L122 154C156 160 186 176 186 220z" fill="#24345C"></path>
+<path d="M76 152L100 190L124 152L112 144L88 144z" fill="#FFFFFF"></path>
+<path d="M94 160h12l5 10-5 50h-12l-5-50z" fill="#0A0A0A"></path>
+<path d="M76 152L62 176L82 184L96 220H88L56 172z" fill="#182443"></path><path d="M124 152L138 176L118 184L104 220H112L144 172z" fill="#182443"></path>
+<rect x="88" y="134" width="24" height="18" fill="#8E8E86"></rect>
+<svg x="34" y="12" width="132" height="132" viewBox="0 0 24 24" fill="#0A0A0A" fill-rule="evenodd"><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"></path></svg>
+<rect x="140" y="186" width="30" height="10" fill="#FFFFFF"></rect>
+</svg></sc-if>
+<sc-if value="{{ pk6 }}" hint-placeholder-val="{{ false }}"><svg viewBox="40 34 84 98" width="218" height="268" preserveAspectRatio="xMidYMax slice" style="display: block; background: #A9CBEF; flex: none" aria-hidden="true"><path d="M44 132C46 118 60 110 78 110C96 110 108 118 110 132z" fill="#0A0A0A"></path><rect x="68" y="96" width="18" height="22" rx="8" fill="#E9B98F"></rect>
+<path d="M60 80C60 62 72 54 86 54C100 54 106 64 106 76L111 86L105 89C105 101 98 106 88 106C72 106 60 98 60 80z" fill="#F5CBA4"></path>
+<path d="M58 92C48 66 60 44 84 43C100 42 110 50 108 62C98 66 88 64 82 68C82 76 80 80 76 82C74 92 68 98 58 92z" fill="#9A5B34"></path>
+<circle cx="76" cy="84" r="6" fill="#F5CBA4"></circle>
+<rect x="90" y="72" width="15" height="12" rx="3" fill="none" stroke="#0A0A0A" stroke-width="3"></rect><path d="M90 77L78 79" stroke="#0A0A0A" stroke-width="3"></path>
+<path d="M96 97h7" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"></path>
+</svg></sc-if>
+<sc-if value="{{ pk7 }}" hint-placeholder-val="{{ false }}"><svg viewBox="40 34 84 98" width="218" height="268" preserveAspectRatio="xMidYMax slice" style="display: block; transform: scaleX(-1); background: #BFE3C8; flex: none" aria-hidden="true"><path d="M44 132C46 118 60 110 78 110C96 110 108 118 110 132z" fill="#0A0A0A"></path><rect x="68" y="96" width="18" height="22" rx="8" fill="#E9B98F"></rect>
+<path d="M60 80C60 62 72 54 86 54C100 54 106 64 106 76L111 86L105 89C105 101 98 106 88 106C72 106 60 98 60 80z" fill="#F5CBA4"></path>
+<path d="M58 92C48 66 60 44 84 43C100 42 110 50 108 62C98 66 88 64 82 68C82 76 80 80 76 82C74 92 68 98 58 92z" fill="#2B2B33"></path>
+<circle cx="76" cy="84" r="6" fill="#F5CBA4"></circle>
+
+<path d="M96 97h7" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"></path>
+</svg></sc-if>
+<div class="zhide" aria-hidden="true" style="position: absolute; inset: 12px; background: #24262B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 150px; line-height: 1">?</div>
+</div></div>
+<sc-if value="{{ self4 }}" hint-placeholder-val="{{ false }}"><div class="zup" style="position: absolute; left: 0; right: 0; top: 474px; text-align: center; font-size: 30px; line-height: 1.1; animation-delay: 1.6s">그것은 바로</div></sc-if>
+<div class="zup" style="position: absolute; left: 0; right: 0; top: {{ nmT4 }}px; text-align: center; font-size: {{ nmS4 }}px; line-height: 1; white-space: nowrap; color: {{ nmC4 }}; animation-delay: {{ nmD4 }}s">{{ nm4 }}</div>
+<div class="zup" style="position: absolute; left: 26px; right: 26px; bottom: 46px; animation-delay: 2.3s">
+<sc-for list="{{ rows4 }}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid {{ fg4 }}; padding: 10px 0 8px; font-size: 25px; line-height: 1.1"><span>{{ r.a }}</span><span>{{ r.b }}</span></div></sc-for>
+</div>
+<div class="zflash" aria-hidden="true" style="position: absolute; inset: 0; background: #FFFFFF; pointer-events: none"></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="background: #0A0A0A; color: #0A0A0A; display: flex; flex-direction: column">
+<div class="sw" style="background: {{bg4}}"></div>
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="7">
+<div class="gx" style="position: relative; flex: none; height: {{l.h}}px; background: {{l.bg}}; color: {{l.fg}}; overflow: hidden; animation-delay: {{l.dl}}ms">
+<div style="position: absolute; left: {{l.x}}px; bottom: {{l.y}}px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{l.fs}}px; line-height: 0.8; letter-spacing: -0.06em; white-space: nowrap">{{l.n}}</div>
+<div style="position: absolute; right: 16px; bottom: {{l.py}}px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{l.ps}}px; line-height: 0.8; letter-spacing: -0.04em">{{l.p}}</div>
+<div style="position: absolute; left: 18px; top: {{l.ty}}px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{l.ts}}px; line-height: 1">{{l.t}}</div>
+</div>
+</sc-for>
+<sc-if value="{{ noLang }}" hint-placeholder-val="{{ false }}">
+<div class="gx" style="position: relative; flex: none; height: 844px; background: #8A8A8A; color: #0A0A0A">
+<div style="position: absolute; left: 22px; right: 22px; top: 92px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 50px; line-height: 1.12; white-space: nowrap">
+<span class="m"><span class="wu" style="animation-delay: .4s">모국어는</span></span>
+<span class="m"><span class="wu" style="animation-delay: .5s">못 찾았습니다.</span></span>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="--ac: {{hourAc}}; background: {{sky}}; color: #FFFFFF">
+<div class="sw" style="background: #3178C6"></div>
+<svg viewBox="0 0 390 844" width="390" height="844" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<g fill="#FFFFFF" opacity="{{starO}}"><circle cx="40" cy="240" r="2"></circle><circle cx="96" cy="310" r="1.5"></circle><circle cx="150" cy="226" r="2.5"></circle><circle cx="212" cy="350" r="1.5"></circle><circle cx="262" cy="250" r="2"></circle><circle cx="318" cy="322" r="2.5"></circle><circle cx="352" cy="218" r="1.5"></circle><circle cx="60" cy="392" r="1.5"></circle><circle cx="300" cy="412" r="1.5"></circle></g>
+<circle cx="{{sunX}}" cy="{{sunY}}" r="40" fill="#FFD84D"></circle>
+<circle cx="{{moonX}}" cy="{{moonY}}" r="32" fill="#F4F1DE"></circle><circle cx="{{moonC}}" cy="{{moonY}}" r="27" fill="{{sky}}"></circle>
+</svg>
+<div style="position: absolute; left: 16px; top: 88px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 122px; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; white-space: nowrap">{{clock}}</div>
+<div aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 0; height: 470px; display: flex; align-items: flex-end; gap: 3px">
+<sc-for list="{{ skyBars }}" as="b" hint-placeholder-count="24"><div style="flex: 1; height: {{b.h}}px; background: {{b.c}}"></div></sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: {{eatL}}px; width: {{eatW}}px; height: {{eatH}}px; bottom: 0; background: {{hourBg}}; opacity: {{eatO}}; transition: height .28s cubic-bezier(.7,0,.2,1), left .3s cubic-bezier(.8,0,.2,1) .24s, width .3s cubic-bezier(.8,0,.2,1) .24s"></div>
+<sc-if value="{{ hourB }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; color: {{hourFg}}">
+<div class="drop" style="position: absolute; left: 4px; top: 92px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 290px; line-height: 0.82; letter-spacing: -0.08em; white-space: nowrap">{{peakH}}</div>
+<div style="position: absolute; right: 20px; top: 348px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 84px; line-height: 1"><span class="m"><span class="wu" style="animation-delay: .25s">시</span></span></div>
+<div style="position: absolute; left: 22px; top: 462px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{hourFs}}px; line-height: 1.2; white-space: nowrap">
+<span class="m"><span class="wu" style="animation-delay: .6s">{{hourT1}}</span></span>
+<span class="m"><span class="wu" style="animation-delay: 1.3s"><span class="pk" style="animation-delay: 1.6s; background-image: linear-gradient({{hourFg}}, {{hourFg}}); color: {{hourAc}}">{{hourT2}}</span></span></span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 60px; height: 150px; display: flex; align-items: flex-end; gap: 3px">
+<sc-for list="{{ bars24 }}" as="b" hint-placeholder-count="24"><div class="gy" style="flex: 1; height: {{b.h}}px; background: {{b.c}}; animation-delay: {{b.dl}}ms"></div></sc-for>
+</div>
+<div style="position: absolute; left: 18px; right: 18px; bottom: 36px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="--ac: #FFE600; background: #0A0A0A; color: #FFFFFF">
+<div class="sw" style="background: {{hourAc}}"></div>
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="{{r7track}}" fill="#D8402B"></path>
+<path d="{{r7lanes}}" fill="none" stroke="#FFFFFF" stroke-width="3"></path>
+</svg>
+<sc-for list="{{ r7rn }}" as="r" hint-placeholder-count="7">
+<div class="r7trl" style="--p0: {{r.p0}}; --pa: {{r.pa}}; --pb: {{r.pb}}; --pe: {{r.pe}}; position: absolute; inset: 0; background: {{r.tr}}"></div>
+</sc-for>
+<div style="position: absolute; left: {{r7chkL}}px; top: 306px; width: {{r7chkW}}px; height: 12px; background: repeating-conic-gradient(#0A0A0A 0% 25%, #FFFFFF 0% 50%) 0 0 / 12px 12px"></div>
+<div style="position: absolute; left: {{r7stL}}px; top: 788px; width: {{r7stW}}px; height: 4px; background: #FFFFFF"></div>
+<div class="r7tp" style="position: absolute; left: {{r7tpL}}px; top: {{r7tpY}}px; width: {{r7tpLW}}px; height: 4px; background: #FFFFFF; transform-origin: 0 50%; transform: rotate(28deg) scaleX(0.6)"></div>
+<div class="r7tp" style="position: absolute; left: {{r7tpR}}px; top: {{r7tpY}}px; width: {{r7tpRW}}px; height: 4px; background: #FFFFFF; transform-origin: 100% 50%; transform: rotate(-28deg) scaleX(0.6)"></div>
+<sc-for list="{{ r7rn }}" as="r" hint-placeholder-count="7">
+<div class="r7fd" style="position: absolute; left: {{r.lx}}px; top: {{r.ly}}px; width: 90px; text-align: center; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: -0.04em; font-size: {{r.lf}}px; line-height: 1; color: {{r.lc}}; animation-delay: {{r.ld}}ms">{{r.v}}</div>
+</sc-for>
+<sc-for list="{{ r7rn }}" as="r" hint-placeholder-count="7">
+<div class="r7run" style="--sx: {{r.sx}}px; --sy: 790px; --ax: {{r.ax}}px; --ay: {{r.ay}}px; --as: {{r.as}}; --bx: {{r.bx}}px; --by: {{r.by}}px; --bs: {{r.bs}}; --ex: {{r.ex}}px; --ey: {{r.ey}}px; --es: {{r.es}}; position: absolute; left: -25px; top: -84px; width: 50px; height: 84px; transform-origin: 25px 84px; opacity: {{r.o}}">
+<div class="{{r.bob}}" style="position: relative; width: 50px; height: 84px">
+<svg width="50" height="84" viewBox="0 0 50 84" aria-hidden="true" style="display: block; overflow: visible">
+<g class="{{r.lgA}}" style="transform-origin: 18px 57px"><rect x="14.5" y="57" width="8" height="22" rx="4" fill="{{r.sk}}"></rect><rect x="13.5" y="76" width="10" height="8" rx="3" fill="#141414"></rect></g>
+<g class="{{r.lgB}}" style="transform-origin: 32px 57px"><rect x="27.5" y="57" width="8" height="22" rx="4" fill="{{r.sk}}"></rect><rect x="26.5" y="76" width="10" height="8" rx="3" fill="#141414"></rect></g>
+<rect x="11" y="50" width="28" height="13" rx="3" fill="#141414"></rect>
+<g class="{{r.amA}}" style="transform-origin: 8px 27px; transform: {{r.rA}}"><rect x="4.5" y="25" width="7" height="23" rx="3.5" fill="{{r.sk}}"></rect></g>
+<g class="{{r.amB}}" style="transform-origin: 42px 27px; transform: {{r.rB}}"><rect x="38.5" y="25" width="7" height="23" rx="3.5" fill="{{r.sk}}"></rect></g>
+<path d="M11 23 Q25 18 39 23 L40 53 Q25 57 10 53 Z" fill="{{r.sg}}"></path>
+<rect x="21" y="17" width="8" height="8" fill="{{r.sk}}"></rect>
+<circle cx="15.3" cy="13" r="2.4" fill="{{r.sk}}"></circle>
+<circle cx="34.7" cy="13" r="2.4" fill="{{r.sk}}"></circle>
+<circle cx="25" cy="12" r="9.5" fill="#2B211C"></circle>
+</svg>
+<div style="position: absolute; left: 0; right: 0; top: 28px; text-align: center; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 21px; line-height: 1; color: {{r.tc}}">{{r.n}}</div>
+</div>
+</div>
+</sc-for>
+<sc-for list="{{ r7cf }}" as="c" hint-placeholder-count="36"><div class="r7cf" aria-hidden="true" style="position: absolute; left: {{c.x}}px; top: -20px; width: {{c.w}}px; height: 14px; background: {{c.c}}; animation-delay: {{c.dl}}ms; animation-duration: {{c.du}}ms"></div></sc-for>
+<sc-if value="{{ r7photo }}" hint-placeholder-val="{{ false }}"><div class="r7fl" aria-hidden="true" style="position: absolute; inset: 0; background: #FFFFFF"></div></sc-if>
+<div style="position: absolute; left: 20px; top: 74px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 54px; line-height: 1.12; white-space: nowrap; z-index: 3">
+<span class="m"><span class="wu" style="animation-delay: 3.8s">{{r7t1}}</span></span>
+<span class="m"><span class="wu" style="animation-delay: 4s; color: #FFE600">{{r7t2}}</span></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="background: #0A0A0A; color: #FFFFFF">
+<div class="sw" style="background: #D8402B"></div>
+<div class="r8dm" aria-hidden="true" style="position: absolute; left: 14px; top: 72px; width: 362px; display: flex; flex-wrap: wrap; gap: 3px">
+<sc-for list="{{ grass }}" as="g" hint-placeholder-count="352"><div style="width: 23px; height: 23px; border-radius: 4px; background: #141414"><div class="r8gf" style="width: 23px; height: 23px; border-radius: 4px; background: {{g.c}}; animation-delay: {{g.d}}ms"></div></div></sc-for>
+</div>
+<div class="r8gf" aria-hidden="true" style="position: absolute; left: {{hotX}}px; top: {{hotY}}px; width: 23px; height: 23px; animation-delay: {{hotDl}}ms"><div class="r8hg" style="width: 23px; height: 23px; border-radius: 4px; background: #2EE66B; box-shadow: 0 0 18px rgba(46,230,107,0.7)"></div></div>
+<div class="r8ir" style="--cx: {{hotCx}}px; --cy: {{hotCy}}px; position: absolute; inset: 0; background: #2EE66B; color: #0A0A0A; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif">
+<div class="r8hd" style="position: absolute; left: 22px; top: 76px; font-size: 64px; line-height: 1">{{hotM}}월</div>
+<div class="r8pu" style="position: absolute; left: 0; right: 0; top: 158px; bottom: 0; background: #EDEDE6">
+<div style="position: absolute; left: 0; right: 0; top: 26px; text-align: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 310px; line-height: 0.82; letter-spacing: -0.08em; white-space: nowrap">{{hotD}}</div>
+<div class="r8ln" style="position: absolute; left: 22px; right: 22px; top: 318px; border-top: 4px dashed #0A0A0A"></div>
+<div style="position: absolute; left: 22px; top: 344px; white-space: nowrap">
+<div style="font-size: 42px; line-height: 1.2"><span class="m"><span class="wu" style="animation-delay: 5.35s">올해 제일 바빴던 날</span></span></div>
+<div style="font-size: 64px; line-height: 1.2; margin-top: 4px"><span class="m"><span class="wu" style="animation-delay: 5.6s">커밋 {{hotC}}번</span></span></div>
+<div style="font-size: 33px; line-height: 1.2; margin-top: 22px"><span class="m"><span class="wu" style="animation-delay: 6.1s"><span class="pk" style="animation-delay: 6.3s">{{hotSay}}</span></span></span></div>
+</div>
+<svg class="r8sg" width="346" height="72" viewBox="0 0 346 72" aria-hidden="true" style="position: absolute; left: 22px; top: 570px; overflow: visible">
+<path d="{{hotBars}}" fill="#A9A99F"></path>
+<line x1="0" y1="72" x2="346" y2="72" stroke="#0A0A0A" stroke-width="2"></line>
+</svg>
+<div class="r8sp" aria-hidden="true" style="position: absolute; left: {{hotSpL}}px; top: 570px; width: 3px; height: 72px; background: #0A0A0A"></div>
+<div class="r8mk" aria-hidden="true" style="position: absolute; left: {{hotMkL}}px; top: 552px; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid #1B8A40"></div>
+<sc-for list="{{ hotPages }}" as="p" hint-placeholder-count="4">
+<div class="r8tr" style="position: absolute; left: 0; right: 0; top: 0; height: 330px; background: #EDEDE6; box-shadow: 0 6px 18px rgba(0,0,0,0.18); animation-delay: {{p.dl}}ms; z-index: {{p.z}}">
+<div style="position: absolute; left: 0; right: 0; top: 26px; text-align: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 310px; line-height: 0.82; letter-spacing: -0.08em; white-space: nowrap">{{p.d}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="--ac: #FFFFFF; background: #FF6B4A; color: #0A0A0A">
+<div class="sw" style="background: #EDEDE6"></div>
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="{{s9gauge}}" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"></path>
+<rect x="189" y="470" width="12" height="152" fill="#0A0A0A"></rect>
+<rect x="105" y="618" width="180" height="18" rx="9" fill="#0A0A0A"></rect>
+</svg>
+<div class="{{s9pl}}" style="position: absolute; left: 10px; top: 425px; width: 140px; height: 45px">
+<div style="position: absolute; left: 0; top: 0; width: 140px; height: 10px; border-radius: 5px; background: #0A0A0A"></div>
+<div style="position: absolute; left: 67px; top: 10px; width: 6px; height: 36px; background: #0A0A0A"></div>
+<div class="s9dp" style="position: absolute; left: 12px; top: {{s9ly}}px; width: 116px; height: {{s9lh}}px; background: #0A0A0A; animation-delay: {{s9ld}}ms; animation-duration: .55s">
+<div style="position: absolute; left: 9px; bottom: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: {{s9nf}}px; line-height: 1; letter-spacing: -0.05em; color: #FF6B4A; white-space: nowrap">{{s9n1}}<br>{{s9n2}}</div>
+</div>
+<div class="s9nm" style="position: absolute; left: 0; width: 140px; top: {{s9lnY}}px; text-align: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: -0.04em; animation-delay: {{s9lnD}}ms">{{s9lv}}</div>
+</div>
+<div class="{{s9pr}}" style="position: absolute; left: 240px; top: 425px; width: 140px; height: 45px">
+<div style="position: absolute; left: 0; top: 0; width: 140px; height: 10px; border-radius: 5px; background: #0A0A0A"></div>
+<div style="position: absolute; left: 67px; top: 10px; width: 6px; height: 36px; background: #0A0A0A"></div>
+<sc-for list="{{ s9rb }}" as="b" hint-placeholder-count="6"><div class="s9dp" style="position: absolute; left: 12px; top: {{b.y}}px; width: 116px; height: {{b.h}}px; box-sizing: border-box; border-top: 1.5px solid #0A0A0A; background: #FFFFFF; animation-delay: {{b.dl}}ms"><div style="position: absolute; left: 8px; bottom: {{b.lb}}px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">{{b.n}}</div></div></sc-for>
+<sc-if value="{{ s9hasR }}" hint-placeholder-val="{{ true }}"><div class="s9nm" style="position: absolute; left: 0; width: 140px; top: {{s9rnY}}px; text-align: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: -0.04em; animation-delay: 2350ms">{{s9rv}}</div></sc-if>
+</div>
+<div class="{{s9bm}}" style="position: absolute; left: 68px; top: 465px; width: 254px; height: 10px; transform-origin: 127px 5px">
+<div style="position: absolute; inset: 0; border-radius: 5px; background: #0A0A0A"></div>
+<div style="position: absolute; left: 125px; top: -48px; width: 4px; height: 52px; border-radius: 2px; background: #0A0A0A"></div>
+</div>
+<div style="position: absolute; left: 182px; top: 457px; width: 26px; height: 26px; border-radius: 50%; background: #0A0A0A"><div style="position: absolute; left: 9px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #FF6B4A"></div></div>
+<div style="position: absolute; left: 22px; top: 690px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 46px; line-height: 1.2; white-space: nowrap">
+<span class="m"><span class="wu" style="animation-delay: {{s9d1}}ms">{{s9t1}}</span></span>
+<span class="m"><span class="wu" style="animation-delay: {{s9d2}}ms; color: #FFFFFF">{{s9t2}}</span></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s9 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="--ac: #FF5FA2; background: #FF5FA2; color: #0A0A0A">
+<div class="sw" style="background: #FF6B4A"></div>
+<div style="position: absolute; left: 22px; right: 22px; top: 92px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 50px; line-height: 1.12; white-space: nowrap">
+<span class="m"><span class="wu" style="animation-delay: .5s">{{bgT1}}</span></span>
+<span class="m"><span class="wu" style="animation-delay: .6s">{{bgT2}}</span></span>
+</div>
+<div class="prt" style="position: absolute; left: 22px; right: 22px; top: 232px; background: #0A0A0A; color: #FFFFFF; padding: 16px 18px 20px; animation-duration: .9s; animation-delay: 1.1s">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #FF5FA2">commit {{bgH}}</div>
+<div style="margin-top: 10px; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: {{bgMf}}px; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere">{{bgM}}</div>
+</div>
+<sc-if value="{{ bgNums }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 18px; right: 18px; bottom: 64px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; white-space: nowrap">
+<div class="fi" style="font-size: {{bgFs}}px; animation-delay: 2.2s">{{bgA}}</div>
+<div class="fi" style="font-size: {{bgFs}}px; color: #FFFFFF; animation-delay: 2.5s">{{bgD}}</div>
+<div style="display: flex; gap: 6px; margin-top: 22px">
+<sc-for list="{{ bgSq }}" as="q" hint-placeholder-count="5"><div class="pop" style="width: 34px; height: 34px; background: {{q.c}}; animation-delay: {{q.dl}}ms"></div></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s10 }}" hint-placeholder-val="{{ false }}">
+<div class="sl" style="background: #0A0A0A; color: #FFFFFF; padding: 66px 26px 24px; display: flex; flex-direction: column">
+<div class="sw" style="background: #FF5FA2"></div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #2EE66B"><span>@{{cdL}}</span><span>2026</span></div>
+<div aria-hidden="true" style="margin-top: 14px; display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{ cdG }}" as="g" hint-placeholder-count="352"><div class="pop" style="aspect-ratio: 1; border-radius: 2px; background: {{g.c}}; animation-delay: {{g.d}}ms"></div></sc-for>
+</div>
+<div style="margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; row-gap: 14px">
+<sc-for list="{{ cdR }}" as="r" hint-placeholder-count="8"><div class="fi" style="border-top: 1.5px solid #2E2E2E; padding-top: 8px; animation-delay: {{r.d}}ms"><div style="font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 12px; color: #8A8A8A">{{r.a}}</div><div style="margin-top: 5px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{r.fs}}px; line-height: 1.1; white-space: nowrap">{{r.b}}</div></div></sc-for>
+</div>
+<div style="flex-grow: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="btn" style="background: #2EE66B; color: #000">카드로 저장하기</button>
+<button class="btn" style="background: transparent; color: #FFFFFF; border: 1.5px solid #3A3A3A" onClick="{{ restart }}">처음부터</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+<button class="tap" style="left: 0; width: 35%; z-index: 6" aria-label="이전" onClick="{{ prev }}"></button>
+<button class="tap" style="right: 0; width: 65%; z-index: 6" aria-label="다음" onClick="{{ next }}"></button>
+</sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"who":{"editor":"enum","options":["나","주말 개발자","회사원","한 우물"],"default":"나"},"aiPct":{"editor":"range","min":0,"max":100,"step":1,"unit":"%","default":73},"ai":{"editor":"enum","options":["실제","Claude","GPT","DeepSeek","Gemini","Copilot","Cursor","없음","동료"],"default":"실제"},"hours":{"editor":"enum","options":["실제","새벽형","아침형","점심형","저녁형","심야형"],"default":"실제"},"week":{"editor":"enum","options":["실제","월요일형","불금형","급행형","고른형","주말형","주말 0"],"default":"실제"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { screen: 'start', mode: 'public', pos: 0, boot: 0, i: 0, asking: false }; this.script = []; this.solo = p && p.slide ? Number(p.slide) : 0; if (this.solo) Object.assign(this.state, { screen: 'story', i: this.solo - 1, st: 60000, au: 60000 }); }
+  replay() { if (this.reduced()) return; const i = this.solo - 1; clearInterval(this.stTimer); clearTimeout(this.rt); this.setState({ i: -1, st: 0, au: 0 }); this.rt = setTimeout(() => { this.setState({ i, st: 0, au: 0 }); this.stTimer = setInterval(() => { const st = this.state.st + 50, end = st > this.dur(i); if (end) clearInterval(this.stTimer); this.setState({ st: end ? 60000 : st, au: st }); }, 50); }, 60); }
+  /* SAMPLE:BEGIN */
+  // 캔버스에서 who 를 안 줬을 때의 기본 표본. 실제 사람이 아니라 가상 인물 '회사원' 이다.
+  // 실제 자료로 시험하려면 이 구역에 { U, T } 를 돌려주게 쓴다. 웹 배포본을 만들 때 이 구역은 통째로 sample() { return null; } 로 잘린다.
+  sample() { return this.persona('회사원'); }
+  /* SAMPLE:END */
+  // 사람 한 명의 자료 { U, T }. 캔버스에서는 who 에 따라 기본 표본이나 가상 인물을 준다. 웹은 하위 클래스에서 덮는다.
+  src() {
+    const who = this.props.who || '나';
+    if (!this.srcMemo || this.srcMemo.who !== who) this.srcMemo = { who, v: this.persona(who) || this.sample() };
+    return this.srcMemo.v;
+  }
+  // 불러오기 화면의 터미널 대본. 모든 줄을 src() 의 T·U 에서 계산한다.
+  gen(mode) {
+    const { U, T } = this.src(), L = [];
+    const push = (t, k, ph, tag, hold) => L.push({ t, k, ph, tag: tag || '', hold: hold || 0 });
+    if (mode === 'head') { this.genHead(push, T); return L; }
+    this.genRepos(push, mode, T);
+    this.genLog(push, U, T);
+    this.genGrass(push, U.Y, T.today);
+    this.genLines(push, U, T);
+    this.genGrep(push, T);
+    this.genBlame(push, T);
+    this.genClassify(push, U);
+    return L;
+  }
+  dots(a, b) { return a + ' ' + '.'.repeat(Math.max(2, 34 - a.length - b.length)) + ' ' + b; }
+  genHead(push, T) {
+    const dots = this.dots;
+    push('BIOS wrapped 2026.12 · memory 640K OK', 'dim', 0);
+    push('$ GET /user', 'cmd', 0);
+    push(dots('github authorized', '@' + T.login), 'boot', 0, 'ok');
+    push(dots('analysis mode', 'browser only'), 'boot', 0, 'ok');
+    push(dots('outbound', 'api.github.com'), 'boot', 0, 'ok');
+    push(dots('server upload', 'none'), 'boot', 0, 'ok');
+    push(dots('public repos', String(T.publicRepos)), 'boot', 0, 'ok');
+    push(dots('private repos', 'locked'), 'boot', 0, 'info');
+    push('include private repos? [y/n] ', 'cmd', 0);
+  }
+  genRepos(push, mode, T) {
+    const dots = this.dots, pri = mode === 'private', pub = T.repos.filter((r) => r[1] === 'PUBLIC'), repos = pri ? T.repos : pub;
+    push('> ' + (pri ? 'y' : 'n'), 'ok', 0, '', 3);
+    if (pri) { push(dots('scope repo (read)', 'private'), 'boot', 0, 'ok'); push(dots('private repos', String(T.repos.length - pub.length)), 'boot', 0, 'ok'); }
+    if (T.rate) push(dots('rate limit', T.rate + '/h'), 'boot', 0, 'ok');
+    if (T.partial) push(dots('coverage', 'partial'), 'boot', 0, 'info');
+    push('starting recap daemon...', 'boot', 0, 'info');
+    push('$ GET /user/repos?per_page=100', 'cmd', 1);
+    repos.forEach((r) => push(r[0].padEnd(36) + r[1].toLowerCase(), r[1] === 'PRIVATE' ? 'dim' : 'log', 1));
+    push('→ ' + repos.length + ' repositories', 'ok', 1);
+  }
+  genLog(push, U, T) {
+    const HOT = /revert|되돌|다시|임시|interim|hotfix|긴급|롤백|최종|보안/i;
+    push('$ POST /graphql  history(since: "2026-01-01")', 'cmd', 2);
+    T.commits.forEach((c) => push(c[0].slice(0, 7) + '  ' + c[1], HOT.test(c[1]) ? 'hot' : 'log', 2));
+    push('→ ' + U.Y.reduce((a, b) => a + b, 0).toLocaleString() + ' commits', 'ok', 2);
+  }
+  // 오늘이 든 주까지 최근 10주 잔디. 0번 날은 2026-01-01 이다.
+  genGrass(push, Y, today) {
+    const DAY = 86400000, y0 = Date.UTC(2026, 0, 1), td = Date.parse(today + 'T00:00:00Z'), W = 10;
+    const t0 = td - ((new Date(td).getUTCDay() + 6) % 7 + (W - 1) * 7) * DAY;
+    const lv = (n) => n >= 30 ? '██' : n >= 10 ? '▓▓' : n > 0 ? '▒▒' : '░░', iso = (t) => new Date(t).toISOString().slice(0, 10);
+    push('$ render contributions --since ' + iso(t0), 'cmd', 2, '', 2);
+    push(this.monthRow(t0, W), 'dim', 2, '', 2);
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((dn, d) => {
+      let row = dn + '  ';
+      for (let w = 0; w < W; w++) { const t = t0 + (w * 7 + d) * DAY, k = Math.round((t - y0) / DAY); row += (t > td || k < 0 ? '  ' : lv(Y[k] || 0)) + ' '; }
+      push(row, 'grass', 2, '', 3);
+    });
+    const mx = Math.max(0, ...Y), b = Math.max(0, Y.indexOf(mx));
+    push('→ peak ' + iso(y0 + b * DAY).slice(5) + ' · ' + mx.toLocaleString() + ' commits', 'ok', 2, '', 10);
+  }
+  // 잔디 위 달 이름 줄. 그 주 목요일이 속한 달이 바뀌는 칸에 적고, 앞 이름과 붙으면 건너뛴다.
+  monthRow(t0, W) {
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    let row = '', prev = -1;
+    for (let w = 0; w < W; w++) {
+      const m = new Date(t0 + (w * 7 + 3) * 86400000).getUTCMonth(), col = 5 + w * 3;
+      if (m !== prev && col > row.length) row = row.padEnd(col) + M[m];
+      prev = m;
+    }
+    return row;
+  }
+  // 줄 수를 만·천 단위로 읽기 좋게: 23456 -> 2만 줄, 4321 -> 4천 줄
+  manCheon(n) { return n >= 10000 ? Math.floor(n / 10000) + '만 줄' : n >= 1000 ? Math.floor(n / 1000) + '천 줄' : n + '줄'; }
+  genLines(push, U, T) {
+    const g = U.big, rows = T.commits.filter((c) => c[2] + c[3] > 0).slice(0, 60), row = (c) => ('+' + c[2]).padEnd(8) + ('-' + c[3]).padEnd(7) + c[0].slice(0, 7);
+    const big = g ? row(g) + '  (한 방에 ' + this.manCheon(g[2] + g[3]) + ')' : '';
+    const at = g && !rows.some((c) => c[0] === g[0]) ? Math.min(37, rows.length) : -1;
+    push('$ POST /graphql  { additions deletions }', 'cmd', 3);
+    rows.forEach((c, k) => {
+      if (k === at) push(big, 'hot', 3);
+      if (g && c[0] === g[0]) push(big, 'hot', 3); else push(row(c), 'log', 3);
+    });
+    if (at === rows.length) push(big, 'hot', 3);
+    push('lines added', 'dim', 3);
+    push('+' + U.add.toLocaleString(), 'slotA', 3, '', 0);
+    push('-' + U.del.toLocaleString(), 'slotD', 3, '', 22);
+  }
+  genGrep(push, T) {
+    push('', 'dim', 4, '', 3);
+    push('☎  Elon Musk called you ...', 'hot', 4, '', 8);
+    push('   accept? [y/n] ', 'cmd', 4, '', 16);
+    push('> no', 'ok', 4, '', 5);
+    push('call declined. resuming scan...', 'dim', 4, '', 4);
+    if (!T.todo.length) return;
+    const hot = this.wordRe('hack|xxx|임시|hotfix');
+    push("$ grep -iwE '" + this.todoWords + "'", 'cmd', 4);
+    T.todo.forEach((t) => push(t, hot.test(t) ? 'hot' : 'log', 4));
+  }
+  // TODO 류 낱말. 낱말 단위로만 찾는다(grep -w 와 같다. 앞뒤가 글자·숫자·밑줄이 아니어야 한다). hackathon·임시저장은 안 잡힌다.
+  // 웹 수집기(web/src/github/aggregate.mjs 의 TODO_WORD)와 같은 규칙이다
+  todoWords = 'todo|fixme|xxx|hack|임시|hotfix';
+  wordRe(words) { return new RegExp('(?:^|[^\\p{L}\\p{N}_])(?:' + words + ')(?![\\p{L}\\p{N}_])', 'iu'); }
+  // 첫 줄에 TODO 류 낱말이 든 커밋을 'oid 7자  첫 줄' 꼴로 최대 12. 웹은 수집기가 같은 꼴로 준다
+  todoRows(commits) {
+    const re = this.wordRe(this.todoWords);
+    return commits.filter((c) => re.test(c[1])).slice(0, 12).map((c) => c[0].slice(0, 7) + '  ' + c[1]);
+  }
+  genBlame(push, T) {
+    const co = Object.entries(T.co).sort((a, b) => b[1] - a[1]);
+    push('$ POST /graphql  { message } | grep Co-Authored-By', 'cmd', 5);
+    T.commits.filter((c) => c[4]).slice(0, 40).forEach((c) => push('Co-Authored-By: ' + c[4], 'dim', 5));
+    if (!co.length) push(this.dots('co-authors', '0'), 'ok', 5);
+    co.forEach(([n, v]) => push(this.dots(n, String(v)), 'ok', 5));
+  }
+  genClassify(push, U) {
+    push('$ wrapped classify --year 2026', 'cmd', 6);
+    this.traits(U).forEach(([a, b]) => push(a.padEnd(18, '.') + ' ' + b.toFixed(2), 'log', 6));
+    push('✓ persona resolved', 'ok', 6); push('✓ done', 'ok', 6);
+  }
+  // 성향 점수 0~1. 밤(22~5시) 커밋 비율, 주말 커밋 비율, AI 공저 비율, 쉰 날 비율, 더한 줄 대비 지운 줄
+  traits(U) {
+    const Y = U.Y, H = U.H, sum = (a) => a.reduce((x, y) => x + y, 0), r = (a, b) => b > 0 ? Math.min(1, a / b) : 0;
+    const night = [22, 23, 0, 1, 2, 3, 4, 5].reduce((x, h) => x + (H[h] || 0), 0);
+    const weekend = Y.reduce((x, v, k) => x + ((k + 3) % 7 >= 5 ? v : 0), 0);
+    return [['night_owl', r(night, sum(H))], ['weekend_warrior', r(weekend, sum(Y))], ['ai_pair', U.ai ? r(U.ai.pct, 100) : 0], ['rest_day', r(Y.filter((v) => v === 0).length, Y.length)], ['cleanup_crew', r(U.del, U.add)]];
+  }
+  // 3장 슬램 문구. 지운 줄이 0 일 때만 "없습니다", 쓴 줄 없이 지우기만 했으면 지운 줄 수, 1% 가 안 되면 "1% 미만".
+  // 반올림이 끝을 넘지 않게 한다: 1% 가 안 되면 0 이 아니라 "1% 미만", 100% 가 안 되면 100 이 아니라 99 까지
+  delCopy(U, roll) {
+    const fs = (t) => Math.min(372, Math.floor(394 / (t.length * 0.53)));
+    if (!U.del) return { t3a: '지운 줄은', t3n: '0', t3fs: 372, t3s: '줄.', t3b: '없습니다.' };
+    if (!U.add) return { t3a: '지운 줄은', t3n: roll(U.del, 3050, 700), t3fs: fs(U.del.toLocaleString()), t3s: '줄.', t3b: '쓴 줄은 없습니다.' };
+    const r = U.del / U.add * 100, dp = r < 100 ? Math.min(99, Math.round(r)) : Math.round(r);
+    if (r < 1) return { t3a: '쓴 줄의', t3n: roll(1, 3050, 700), t3fs: 372, t3s: '%', t3b: '미만을 지웠습니다.' };
+    return { t3a: '쓴 줄의', t3n: roll(dp, 3050, 700), t3fs: fs(String(dp)), t3s: '%는', t3b: dp < 100 ? '다시 지웠습니다.' : '지웠습니다.' };
+  }
+  dur(i) { return i === 0 ? 2700 : i === 2 ? 7000 : i === 3 ? 9000 : i === 4 || i === 9 ? 6500 : i === 5 ? 9000 : i === 6 ? 8000 : i === 7 ? 8500 : i === 8 ? 7500 : 5000; }
+  data() { return this.src().U; }
+  // 가상 인물 셋. 씨앗값으로 만든 가짜 자료다.
+  persona(who) {
+    const PP = {
+      '주말 개발자': { login: 'hobby-dev', seed: 11, wd: [0.1, 1, 3], we: [0.75, 2, 9], hp: [[14, 2.5, 1], [22, 2, 1.4]], repos: [['blog', 0.73], ['dotfiles', 0.14], ['toy-game', 0.13]], langs: [['Python', 52.4, '#3572A5'], ['HTML', 24.8, '#E34C26'], ['CSS', 14.6, '#663399'], ['Shell', 8.2, '#89E051']], ai: null, add: 18420, del: 6180, big: ['3f9a2c1e', 'feat: 블로그 테마를 새로 짠다', 2140, 1810] },
+      '회사원': { login: 'office-dev', seed: 23, wd: [0.9, 2, 12], we: [0.04, 1, 2], hp: [[11, 1.6, 1.2], [16, 1.8, 1]], repos: [['api-server', 0.23], ['web-admin', 0.2], ['batch-jobs', 0.16], ['infra', 0.12], ['mobile-app', 0.1], ['docs', 0.07], ['scripts', 0.05], ['sandbox', 0.04], ['legacy-erp', 0.03]], langs: [['Java', 41.2, '#B07219'], ['TypeScript', 32.5, '#3178C6'], ['Kotlin', 11.8, '#A97BFF'], ['SQL', 9.1, '#E38C00'], ['Shell', 5.4, '#89E051']], ai: { name: 'Copilot', pct: 18, days: 64, night: 22 }, add: 182340, del: 141920, big: ['a81c0de4', 'refactor: 주문 모듈 패키지 구조를 정리한다', 4210, 3980] },
+      '한 우물': { login: 'one-repo', seed: 37, wd: [0.55, 1, 6], we: [0.55, 1, 6], hp: [[21, 2.2, 1]], repos: [['my-saas', 1]], langs: [['TypeScript', 71.3, '#3178C6'], ['CSS', 17.6, '#663399'], ['HTML', 11.1, '#E34C26']], ai: { name: 'GPT', pct: 41, days: 88, night: 140 }, add: 64200, del: 21700, big: ['c0ffee12', 'feat: 결제를 붙인다', 3320, 140] }
+    };
+    const p = PP[who];
+    if (!p) return null;
+    let x = p.seed * 7919;
+    const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    const Y = Array.from({ length: 352 }, (_, k) => { const q = (k + 3) % 7 >= 5 ? p.we : p.wd; return rnd() < q[0] ? q[1] + Math.floor(rnd() * (q[2] - q[1] + 1)) : 0; });
+    const T = Y.reduce((a, b) => a + b, 0);
+    const h = Array.from({ length: 24 }, (_, k) => p.hp.reduce((a, [c, sd, w]) => { const d = Math.min(Math.abs(k - c), 24 - Math.abs(k - c)); return a + w * Math.exp(-d * d / (2 * sd * sd)); }, 0.02));
+    const hsum = h.reduce((a, b) => a + b, 0), H = h.map((v) => Math.round(v / hsum * T));
+    let left = T;
+    const repos = p.repos.map(([n, f], k) => { const v = k === p.repos.length - 1 ? left : Math.round(T * f); left -= v; return [n, v]; });
+    const U = { login: p.login, Y, H, repos, repoN: repos.length, add: p.add, del: p.del, langs: p.langs, ai: p.ai, big: p.big };
+    return { U, T: this.fakeLog(who, U) };
+  }
+  // 가상 인물의 불러오기 기록 T. 씨앗값으로 만든 그럴듯한 가짜이고 실제 커밋 메시지는 쓰지 않는다.
+  fakeLog(who, U) {
+    const X = {
+      '주말 개발자': { seed: 101, pri: [], msgs: ['feat: 글 목록에 태그 거르기', 'fix: 모바일에서 목차가 넘친다', 'post: 주말 회고', 'chore: 의존성 올림', 'feat: 점프 판정 다듬기', 'fix: 충돌 상자 크기', 'chore: 셸 별칭 정리', 'style: 어두운 화면 색', 'fix: 오타', 'wip'] },
+      '회사원': { seed: 202, pri: ['api-server', 'web-admin', 'batch-jobs', 'infra', 'mobile-app', 'legacy-erp'], msgs: ['fix: 주문 조회 페이징 오류', 'feat: 정산 배치 재시도', 'refactor: 회원 서비스 분리', 'chore: 배포 스크립트 정리', 'test: 결제 취소 시나리오', 'fix: 널 검사 추가', 'feat: 관리자 엑셀 내려받기', 'hotfix: 운영 장애 긴급 수정', 'docs: API 명세 갱신', 'Revert "feat: 캐시 적용"'] },
+      '한 우물': { seed: 303, pri: ['my-saas'], msgs: ['feat: 결제 웹훅 처리', 'fix: 구독 갱신 날짜', 'feat: 대시보드 차트', 'chore: 린트 규칙', 'fix: 세션 만료 처리', 'feat: 팀 초대 메일', 'refactor: 요금제 모델 정리', 'test: 환불 흐름', '임시: 로그 추가', 'fix: 다시 계산'] }
+    }[who];
+    let x = X.seed * 7919;
+    const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    const total = U.Y.reduce((a, b) => a + b, 0), co = U.ai ? { Claude: 'Claude', GPT: 'ChatGPT', DeepSeek: 'DeepSeek', Gemini: 'Gemini', Copilot: 'Copilot', Cursor: 'Cursor Agent' }[U.ai.name] : '';
+    const commits = Array.from({ length: Math.min(160, total) }, () => {
+      const add = 1 + Math.floor(Math.pow(rnd(), 3) * 900);
+      return [Math.floor(rnd() * 4294967295).toString(16).padStart(8, '0'), X.msgs[Math.floor(rnd() * X.msgs.length)], add, Math.floor(rnd() * add * 0.6), co && rnd() * 100 < U.ai.pct ? co : ''];
+    });
+    const repos = U.repos.map(([n]) => [U.login + '/' + n, X.pri.includes(n) ? 'PRIVATE' : 'PUBLIC']);
+    return { login: U.login, publicRepos: repos.filter((r) => r[1] === 'PUBLIC').length, repos, commits, today: new Date(Date.UTC(2026, 0, U.Y.length)).toISOString().slice(0, 10), total, todo: this.todoRows(commits), co: co ? { [co]: Math.round(total * U.ai.pct / 100) } : {}, partial: false, stop: null, rate: 5000 };
+  }
+  reduced() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  componentDidMount() {
+    if (this.solo) return;
+    this.stTimer = setInterval(() => { const s = this.state; if (s.screen !== 'story' || this.reduced()) return; const dur = this.dur(s.i), st = Math.min(dur + 200, (s.st || 0) + 50), au = s.paused ? (s.au || 0) : Math.min(dur, (s.au || 0) + 50); if (s.i !== 0 && s.ran) this.setState({ ran: false }); if (s.i === 0 && !s.ran && st > 1500) return; if (au >= dur && s.i < 10) { this.setState({ i: s.i + 1, st: 0, au: 0 }); return; } if (st !== s.st || au !== s.au) this.setState({ st, au }); }, 50);
+    // 불러오기 터미널은 55ms 에 한 걸음. 탭이 숨으면 브라우저가 타이머를 1초에 한 번까지 늦추므로
+    // 지난 틱 뒤 흐른 시간만큼 걸음을 몰아서 간다. 보일 때는 틱마다 한 걸음이라 겉보기 속도는 같다.
+    // 상한 1200 걸음(66초)은 크롬이 오래 숨은 탭의 타이머를 1분에 한 번까지 늦추는 것을 따라잡는 만큼이다.
+    // 다른 화면에 있는 동안은 기준 시각을 비워, 화면이 바뀐 직후 한꺼번에 건너뛰지 않게 한다
+    this.timer = setInterval(() => {
+      if (this.state.screen !== 'loading') { this.loadAt = 0; return; }
+      const now = Date.now(), n = this.loadAt ? Math.max(1, Math.min(1200, Math.floor((now - this.loadAt) / 55))) : 1;
+      this.loadAt = now;
+      this.loadSteps(n);
+    }, 55);
+  }
+  // 불러오기 n 걸음. 한 걸음은 예전 한 틱과 같다(부팅 그림 한 줄, 기다림 한 칸, 또는 대본 전진). setState 는 한 번만
+  loadSteps(n) {
+    const s = this.state, S = this.script, w0 = this.wait || 0;
+    let boot = s.boot, pos = s.pos, asking = !!s.asking, wait = w0;
+    for (let k = 0; k < n; k++) {
+      if (boot < 13) { boot++; continue; }
+      if (pos >= S.length) { if (!this.answered) asking = true; break; }
+      if (wait > 0) { wait--; continue; }
+      const k0 = S[pos].k, ph = S[pos].ph;
+      const np = Math.min(S.length, pos + ((k0 === 'log' || k0 === 'dim') && (ph === 2 || ph === 3 || ph === 5) ? 4 : 1));
+      for (let j = pos; j < np; j++) wait = Math.max(wait, S[j].hold);
+      pos = np;
+    }
+    this.wait = wait;
+    if (boot !== s.boot || pos !== s.pos || asking !== !!s.asking) this.setState({ boot, pos, asking });
+    else if (wait !== w0) this.forceUpdate();
+  }
+  componentWillUnmount() { clearTimeout(this.rt); clearInterval(this.timer); clearInterval(this.stTimer); clearTimeout(this.gt); clearTimeout(this.at); }
+  setTermEl = (el) => { this.termEl = el; };
+  onTermScroll = () => { const e = this.termEl; if (e) this.follow = e.scrollHeight - e.scrollTop - e.clientHeight < 24; };
+  componentDidUpdate() { const e = this.termEl; if (e && this.follow !== false) e.scrollTop = e.scrollHeight; }
+  calcRng() { this.rng = {}; this.script.forEach((l, k) => { if (!this.rng[l.ph]) this.rng[l.ph] = [k, k + 1]; else this.rng[l.ph][1] = k + 1; }); }
+  beginAuth() {
+    this.setState({ screen: 'auth', authMsg: 'GitHub 로그인 중' });
+    this.at = setTimeout(() => this.start(), 1300);
+  }
+  start() {
+    this.script = this.gen('head'); this.answered = false; this.calcRng();
+    const rd = this.reduced();
+    this.wait = 0; this.follow = true;
+    this.setState({ screen: 'loading', mode: 'public', asking: false, glitch: false, boot: rd ? 13 : 0, pos: rd ? this.script.length : 0 });
+  }
+  answer(yes) {
+    if (this.answered) return;
+    this.answered = true;
+    const mode = yes ? 'private' : 'public';
+    this.script = this.script.concat(this.gen(mode)); this.calcRng(); this.follow = true;
+    if (!yes) { this.setState({ asking: false, mode }); return; }
+    this.setState({ asking: false, mode, screen: 'auth', authMsg: 'GitHub 앱 설치 중' });
+    this.at = setTimeout(() => this.setState({ screen: 'loading' }), 1500);
+  }
+  renderVals() {
+    const s = this.state, N = 11, S = this.script, n = (this.answered ? S.length : S.length * 25) || 1, pos = s.pos, p = pos / n;
+    const cl = (v) => Math.max(0, Math.min(1, v));
+    const cur = S[Math.max(0, Math.min(pos, S.length) - 1)];
+    const ph = cur ? cur.ph : 0;
+    const ART2 = ["██████╗  ██████╗ ██████╗  ██████╗ ", "╚════██╗██╔═████╗╚════██╗██╔════╝ ", " █████╔╝██║██╔██║ █████╔╝███████╗ ", "██╔═══╝ ████╔╝██║██╔═══╝ ██╔═══██╗", "███████╗╚██████╔╝███████╗╚██████╔╝", "╚══════╝ ╚═════╝ ╚══════╝ ╚═════╝ "], ARTR = ["██████╗ ███████╗ ██████╗ █████╗ ██████╗ ", "██╔══██╗██╔════╝██╔════╝██╔══██╗██╔══██╗", "██████╔╝█████╗  ██║     ███████║██████╔╝", "██╔══██╗██╔══╝  ██║     ██╔══██║██╔═══╝ ", "██║  ██║███████╗╚██████╗██║  ██║██║     ", "╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝     "];
+    const art = (rows, base, main, shade) => { const out = []; rows.forEach((r, y) => { for (const ch of r) out.push({ c: s.boot > base + y ? (ch === '█' ? main : ch === ' ' ? 'transparent' : shade) : 'transparent' }); }); return out; };
+    const rg = (this.rng || {}), qOf = (ph) => rg[ph] ? cl((pos - rg[ph][0]) / (rg[ph][1] - rg[ph][0])) : 0;
+    const qLog = qOf(2);
+    const slot = (n, q, sign) => { if (q <= 0) return sign + '0'; const f = n.toLocaleString(); if (q >= 1) return sign + f; const nd = f.replace(/\D/g, '').length; let di = 0; const st = Math.floor(q * nd); return sign + f.replace(/\d/g, (d) => (di++ < st ? d : String(Math.floor(Math.random() * 10)))); };
+    const TAG = { ok: ['[  OK  ] ', '#2EE66B'], info: ['[ INFO ] ', '#FFFFFF'] };
+    const PH = ['BOOT', 'REPOS', 'LOG', 'DIFF', 'GREP', 'BLAME', 'CLASSIFY'];
+    const fill = Math.round(p * 12);
+    const KS = { grass: ['#2EE66B', 'transparent', 400], slotA: ['#2EE66B', 'transparent', 700], slotD: ['#8A8A8A', 'transparent', 700], boot: ['#B5B5B5', 'transparent', 400], cmd: ['#FFFFFF', 'transparent', 700], log: ['#7A7A7A', 'transparent', 400], dim: ['#4A4A4A', 'transparent', 400], hot: ['#000000', '#2EE66B', 700], ok: ['#2EE66B', 'transparent', 700] };
+    const story = s.screen === 'story';
+    const hotB = !!this.reduced() || (s.st || 0) >= 3900;
+    const VIV = true;
+    const BGS = ['#0A0A0A', '#5CC8FF', '#0A0A0A', '#0A0A0A', '#3178C6', '#0A1028', '#0A0A0A', hotB ? '#EDEDE6' : '#0A0A0A', '#FF6B4A', '#FF5FA2', '#0A0A0A'];
+    const st = this.reduced() ? 1e9 : (s.st || 0);
+    const ez = (x) => 1 - Math.pow(1 - x, 3);
+    const roll = (t, d, dur, raw) => { const x = cl((st - d) / dur); const v = x >= 1 ? t : Math.round(t * ez(x)); let r = raw ? String(v) : v.toLocaleString(); if (x > 0 && x < 1) r = r.replace(/\d(?=\D*$)/, () => String(Math.floor(Math.random() * 10))); return r; };
+    const ran = (st > 1500 && st < 60000) || !!s.ran;
+    const go = () => this.solo ? this.replay() : this.reduced() ? this.setState({ i: 1, st: 0, au: 0 }) : !s.ran && this.setState({ ran: true, paused: false, st: 1550, au: 1550 });
+    const yr = roll(2026, 0, 1500, true).padStart(4, '0');
+    // 빈 값(커밋 0, 저장소 0)에서도 계산이 멈추지 않게 자리만 채운다. 이 자리는 장에 나오지 않는다
+    const U = this.data(), Y = U.Y.length ? U.Y : [0], H = U.H, A = U.repos.length ? U.repos : [['', 0]];
+    const T = Y.reduce((x, y) => x + y, 0) || 1, ACT = Y.filter((v) => v > 0).length || 1;
+    const STK = Y.reduce((m, v) => { const c = v > 0 ? m[0] + 1 : 0; return [c, Math.max(m[1], c)]; }, [0, 0])[1];
+    const W = (() => { const w = [0, 0, 0, 0, 0, 0, 0]; Y.forEach((v, k) => { w[(k + 3) % 7] += v; }); return ['월', '화', '수', '목', '금', '토', '일'].map((d, k) => [d, w[k]]); })();
+    const NZ = Y.filter((v) => v > 0).sort((x, y) => x - y), qq = (f) => NZ.length ? NZ[Math.min(NZ.length - 1, Math.floor(NZ.length * f))] : 1;
+    const Q1 = qq(0.25), Q2 = qq(0.5), Q3 = qq(0.75), LV = (v) => v === 0 ? 0 : v <= Q1 ? 1 : v <= Q2 ? 2 : v <= Q3 ? 3 : 4;
+    const NIGHT = [22, 23, 0, 1, 2, 3, 4, 5].reduce((x, h) => x + (H[h] || 0), 0);
+    const M4 = [['Claude', '클로드야', '클대리', '#D97757'], ['GPT', '지피티야', '지대리', '#10A37F'], ['DeepSeek', '딥시크야', '딥대리', '#4D6BFE', '#FFFFFF'], ['Gemini', '제미나이야', '제대리', '#3186FF'], ['Copilot', '코파일럿아', '코대리', '#8534F3', '#FFFFFF'], ['Cursor', '커서야', '커대리', '#F7F7F4'], ['없음', '', '나 자신', '#2EE66B'], ['동료', '', '@duckdev', '#FFB84D']];
+    const AI4 = (() => {
+      const pa = this.props.ai, pp = this.props.aiPct;
+      if (pp === 0) return { k: 6 };
+      if (!pa || pa === '실제') return U.ai ? { k: Math.max(0, M4.findIndex((v) => v[0] === U.ai.name)), pct: U.ai.pct, days: U.ai.days, night: U.ai.night } : { k: 6 };
+      return { k: Math.max(0, M4.findIndex((v) => v[0] === pa)), pct: Math.max(0, Math.min(100, Math.round(pp ?? 73))), days: U.ai ? U.ai.days : Math.round(ACT * 0.8), night: U.ai ? U.ai.night : NIGHT };
+    })();
+    const at = (c) => H.map((_, k) => { const q = Math.min(Math.abs(k - c), 24 - Math.abs(k - c)); return Math.round(200 * Math.exp(-q * q / 14) + (k * 7) % 5); });
+    const hs = { '새벽형': at(3), '아침형': at(8), '점심형': at(13), '저녁형': at(18), '심야형': at(22) }[this.props.hours] || H;
+    const max24 = Math.max(...hs), pk = hs.indexOf(max24), m24 = max24 || 1;
+    const SKY = [
+      [5, '잠은', '죽어서 잔다.', '#0A1028', '#26357F', '#26357F', '#FFFFFF'],
+      [12, '저는', '모닝인간입니다.', '#FFD9A0', '#FFA97A', '#FFC08A', '#0A0A0A'],
+      [17, '저는 식사 후에', '일이 잘됩니다.', '#FFE14D', '#FFC52E', '#FFD53D', '#0A0A0A'],
+      [20, '퇴근 전 마지막', '브레인 악셀.', '#FF7A4F', '#FF9FB0', '#FF8C78', '#0A0A0A'],
+      [24, '퇴근 때 보는', '하늘은 잿빛.', '#3A3F46', '#6B727B', '#565C64', '#FFFFFF']
+    ].find((q) => pk < q[0]);
+    const sk = { t1: SKY[1], t2: SKY[2], bg: 'linear-gradient(' + SKY[3] + ', ' + SKY[4] + ')', ac: SKY[5], fg: SKY[6] };
+    const em = (q) => [...q].reduce((n, ch) => n + (ch === ' ' ? 0.3 : ch === '.' ? 0.35 : 0.92), 0.35);
+    const light = story && ([1, 9].indexOf(s.i) >= 0 || (s.i === 5 && st >= 4800 && sk.fg !== '#FFFFFF') || (s.i === 7 && hotB) || (VIV && (s.i === 8 || (s.i === 3 && (AI4.k >= 6 || (st >= 3500 && [2, 4].indexOf(AI4.k) < 0))))) || (s.i === 2 && st >= 2900 && !!U.big));
+    const out = {
+      bg: story ? BGS[s.i] : '#0A0A0A', fg: light ? '#0A0A0A' : '#FFFFFF',
+      isStart: s.screen === 'start', isLoading: s.screen === 'loading', isAuth: s.screen === 'auth', isStory: story,
+      authMsg: s.authMsg || '', asking: !!s.asking && s.screen === 'loading',
+      askPri: (() => { const n = this.src().T.repos.filter((r) => r[1] !== 'PUBLIC').length; return n ? 'private repos ... ' + n + ' · read-only' : 'private repos · read-only'; })(),
+      beginAuth: () => this.beginAuth(), sayYes: () => this.answer(true), sayNo: () => this.answer(false),
+      bA: art(ART2, 0, '#2EE66B', '#145A2C'),
+      bB: art(ARTR, 7, '#FFFFFF', '#4A4A4A'),
+      glCls: s.glitch ? 'gl' : '',
+      phaseLabel: (this.answered && S.length > 0 && pos >= S.length ? 'DONE' : PH[ph]) + ' ' + (ph + 1) + '/7',
+      modeTag: s.mode === 'private' ? 'PUBLIC + PRIVATE' : 'PUBLIC',
+      bar: '▓'.repeat(fill) + '░'.repeat(12 - fill),
+      loadPct: Math.round(p * 100),
+      cCommits: Math.round(T * qLog).toLocaleString(),
+      cLinesX: Math.round(U.add * cl((p - 0.55) / 0.2)).toLocaleString(),
+      cClaudeX: Math.round((U.ai ? U.ai.pct : 0) * cl((p - 0.78) / 0.14)) + '%',
+      term: (() => {
+        const FS = { slotA: [30, 36], slotD: [20, 26] };
+        const last = S[pos - 1], rolling = last && last.k === 'slotD' && this.wait > 0, qs = rolling ? 1 - this.wait / 22 : 1;
+        return S.slice(0, pos).map((l) => {
+          const z = FS[l.k] || [11.5, 17];
+          let t = l.t;
+          if (l.k === 'slotA') t = slot(U.add, qs, '+');
+          if (l.k === 'slotD') t = slot(U.del, qs, '−');
+          return { t, c: KS[l.k][0], bg: KS[l.k][1], w: KS[l.k][2], fs: z[0], lh: z[1], tag: l.tag ? TAG[l.tag][0] : '', tc: l.tag ? TAG[l.tag][1] : 'transparent' };
+        });
+      })(),
+      setTermEl: this.setTermEl,
+      onTermScroll: this.onTermScroll,
+      loadDone: !!this.answered && S.length > 0 && pos >= S.length,
+      loadFail: false,
+      canSkip: false, installHref: '',
+      showCursor: !(this.answered && S.length > 0 && pos >= S.length),
+      segs: Array.from({ length: N }, (_, k) => ({ w: k < s.i ? 100 : k === s.i ? (s.i === N - 1 ? 100 : Math.min(100, (s.au || 0) / this.dur(s.i) * 100)) : 0, c: light ? '#0A0A0A' : '#FFFFFF', track: light ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.25)' })),
+      slideNo: String(s.i + 1).padStart(2, '0') + ' / 11',
+      ran, fillCls: ran ? 'fl' : '', runCls: ran ? 'rb on' : 'rb', run: go,
+      y0: yr[0], y1: yr[1], y2: yr[2], y3: yr[3],
+      cAll: roll(T, 100, 1300),
+      p59: roll(Math.round(ACT / Y.length * 100), 600, 1000),
+      grid59: Array.from({ length: 100 }, (_, k) => ({ c: k < Math.round(ACT / Y.length * 100) ? '#0A0A0A' : 'rgba(0,0,0,0.16)', dl: 500 + k * 9 })),
+      ...(() => { const q = STK >= 30 ? ['보셨나요?', '저의 ', STK + '일', ' 연속 커밋.'] : STK >= 2 ? ['제일 길게', '', STK + '일', ' 연속 커밋.'] : ['올해 커밋한 날', '', ACT + '일', '.']; return { t2a: q[0], t2b: q[1], t2n: q[2], t2c: q[3] }; })(),
+      ...(() => {
+        const x = Math.pow(cl((st - 250) / 1450), 1.8), y = cl((st - 1900) / 650), del = y > 0;
+        const GC = ['#FFE600', '#FF5FA2', '#5CC8FF', '#FFFFFF'];
+        return {
+          code: Array.from({ length: 44 }, (_, k) => {
+            const gone = (k * 7) % 15 < 4, on = k < x * 44, cut = gone && k < y * 44, n = 2 + (k * 5) % 3;
+            return { ind: [0, 18, 36, 36, 54, 36, 18][k % 7], sx: on && !cut ? 1 : 0, op: 1, seg: Array.from({ length: n }, (_, g) => ({ w: 24 + (k * 37 + g * 53) % 78, c: gone && del ? '#FFFFFF' : GC[(k + g * 3) % 4] })) };
+          }),
+          cnt: del ? '−' + Math.round(U.del * y).toLocaleString() : '+' + Math.round(U.add * x).toLocaleString(),
+          cntBg: del ? '#FFFFFF' : '#0A0A0A', cntFg: del ? '#0A0A0A' : '#FFE600',
+          // 줄 수를 모르면(U.big 이 없다. 수집기가 줄 수를 못 받으면 0 으로 접는다) 10장처럼 숫자를 빼고 슬램을 내지 않는다
+          t3nums: !!U.big, beatB: st >= 2900 && !!U.big, ...this.delCopy(U, roll)
+        };
+      })(),
+      ...(() => {
+        const pct = AI4.pct;
+        const M = M4;
+        const k = AI4.k, q = M[k], person = k >= 6, calling = !person && st < 3500, z = q[1].length > 4 ? 0.8 : 1;
+        const R = k === 6 ? [['실적', '커밋의 100%'], ['출근', ACT + '일'], ['야근', NIGHT.toLocaleString() + '건'], ['조수', '없음']] : k === 7 ? [['실적', '같이 쓴 커밋 412개'], ['출근', '58일'], ['야근', '96건']] : [['실적', '커밋의 ' + pct + '%'], ['출근', AI4.days + '일'], ['야근', AI4.night.toLocaleString() + '건']];
+        const out4 = { calling4: calling, award4: !calling, self4: person, call4: q[1], lh4: z < 1 ? 1.3 : 1.06, col4: q[3], nm4: q[2], nmT4: person ? 508 : 486, nmS4: k === 7 ? Math.min(72, Math.floor(340 / (q[2].length * 0.69))) : person ? 92 : 104, nmD4: person ? 2.1 : 1.6,
+          bg4: VIV && !calling ? q[3] : '#0A0A0A', fg4: calling ? '#FFFFFF' : (q[4] || '#0A0A0A'), nmC4: q[4] || '#0A0A0A',
+          calls4: [18, 24, 32, 42, 56, 74, 90, 106].map((v, i) => ({ fs: Math.round(v * z), dl: i * 110 })), rows4: R.map(([a, b]) => ({ a, b })) };
+        M.forEach((_, i) => { out4['pk' + i] = i === k; });
+        return out4;
+      })(),
+      ...(() => {
+        const run = cl((st - 200) / 3400) * 24, back = ez(cl((st - 3650) / 600)), t = st < 3650 ? Math.min(run, 23.99) : 23.99 + (pk - 23.99) * back;
+        const K = [[0, 10, 16, 40], [5, 34, 28, 92], [7, 178, 70, 48], [9, 24, 104, 200], [16, 24, 104, 200], [18.5, 180, 62, 40], [20, 52, 30, 100], [24, 10, 16, 40]];
+        const n = K.findIndex((q) => q[0] > t), a = K[n - 1], b = K[n], f = (t - a[0]) / (b[0] - a[0]);
+        const sun = (t - 6) / 13, moon = ((t + 5) % 24) / 11, up = (v) => Math.round(370 - Math.sin(Math.PI * v) * 110);
+        const bk = (x) => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), eat = st >= 4500;
+        const w = 354 / 24;
+        return {
+          sky: 'rgb(' + [1, 2, 3].map((q) => Math.round(a[q] + (b[q] - a[q]) * f)).join(',') + ')',
+          starO: t < 6 || t > 19.5 ? 1 : 0,
+          sunX: sun > -0.2 && sun < 1.2 ? Math.round(sun * 390) : -99, sunY: up(sun), moonX: moon < 1.1 ? Math.round(moon * 390) : -99, moonC: moon < 1.1 ? Math.round(moon * 390 + 14) : -99, moonY: up(moon),
+          clock: String(Math.floor(t + 1e-6)).padStart(2, '0') + ':' + (back >= 1 ? '00' : String(Math.floor(t % 1 * 60)).padStart(2, '0')),
+          skyBars: hs.map((v, k) => ({ h: run > k ? Math.max(5, Math.round(v / m24 * 380 * bk(cl((run - k) / 2.2)))) : 5, c: k === pk && st >= 3650 ? sk.ac : '#FFFFFF' })),
+          eatO: eat ? 1 : 0, eatL: eat ? 0 : 18 + pk * (w + 0.125), eatW: eat ? 390 : 12, eatH: eat ? 844 : 380,
+          hourB: st >= 5050, peakH: String(pk), hourT1: sk.t1, hourT2: sk.t2, hourBg: sk.bg, hourAc: sk.ac, hourFg: sk.fg, hourFs: Math.min(52, Math.floor(346 / Math.max(em(sk.t1), em(sk.t2)))),
+          bars24: hs.map((v, k) => ({ h: Math.max(4, Math.round(v / m24 * 146)), c: k === pk ? sk.fg : sk.fg === '#FFFFFF' ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.3)', dl: 500 + k * 25 }))
+        };
+      })(),
+      ...(() => {
+        const vs = { '월요일형': [1540, 1120, 980, 900, 720, 180, 210], '불금형': [620, 840, 910, 1080, 1620, 240, 160], '급행형': [310, 420, 2380, 510, 460, 120, 90], '고른형': [980, 1010, 1060, 990, 1030, 940, 970], '주말형': [260, 310, 290, 340, 480, 1720, 1510], '주말 0': [960, 1310, 1420, 1180, 1050, 0, 0] }[this.props.week] || W.map((q) => q[1]);
+        const D = '월화수목금토일', max = Math.max(1, ...vs), min = Math.min(...vs), sum = vs.reduce((a, b) => a + b, 0) || 1, pk = vs.indexOf(max) < 0 ? 0 : vs.indexOf(max), d = D[pk];
+        const P = [[d + '요일,', '독주입니다.'], ['주말은', '기권했습니다.'], ['1등 가리려고', '사진 판독 중.'], ['주말,', '역전승입니다.'], ['월요일,', '출발부터 1등.'], ['금요일,', '막판 스퍼트.'], [d + '요일에 제일', '많이 달렸습니다.']];
+        const ti = max / sum >= 0.3 && pk < 5 ? 0 : vs[5] + vs[6] === 0 ? 1 : min > 0 && max / min < 1.35 ? 2 : pk > 4 ? 3 : pk === 0 ? 4 : pk === 4 ? 5 : 6, T = P[ti];
+        const YT = 236, YB = 844, YS = 790, YF = 312, r1 = (n) => Math.round(n * 10) / 10;
+        const Wd = (y) => 300 + (y - YT) * 100 / 608, xb = (b, y) => 195 + (b - 3.5) * Wd(y) / 7, xc = (k, y) => 195 + (k - 3) * Wd(y) / 7, sc = (y) => Wd(y) / Wd(YS);
+        const yOf = (f) => YS - f * (YS - YF), poly = (k, yt) => `polygon(${r1(xb(k, yt) + 1.5)}px ${r1(yt)}px, ${r1(xb(k + 1, yt) - 1.5)}px ${r1(yt)}px, ${r1(xb(k + 1, YS) - 1.5)}px ${YS}px, ${r1(xb(k, YS) + 1.5)}px ${YS}px)`;
+        const tpY = Math.round(YF - 42 * sc(YF)), wx = xc(pk, YF);
+        const A = [0.42, 0.6, 0.3, 0.66, 0.38, 0.55, 0.48], B = [0.8, 0.7, 0.74, 0.86, 0.62, 0.78, 0.66];
+        return {
+          r7t1: T[0], r7t2: T[1], r7photo: ti === 2,
+          r7track: `M${r1(xb(0, YT))} ${YT}L${r1(xb(7, YT))} ${YT}L${r1(xb(7, YB))} ${YB}L${r1(xb(0, YB))} ${YB}Z`,
+          r7lanes: Array.from({ length: 8 }, (_, b) => `M${r1(xb(b, YT))} ${YT}L${r1(xb(b, YB))} ${YB}`).join(''),
+          r7chkL: r1(xb(0, YF)), r7chkW: r1(Wd(YF)), r7stL: r1(xb(0, YS)), r7stW: r1(Wd(YS)),
+          r7tpY: tpY, r7tpL: r1(xb(0, tpY)), r7tpLW: r1(wx - xb(0, tpY)), r7tpR: r1(wx), r7tpRW: r1(xb(7, tpY) - wx),
+          r7rn: vs.map((v, k) => {
+            const f = v / max, p = k === pk, z = v === 0, g = Math.max(0.02, f);
+            const ya = z ? YS : yOf(g * A[k]), yb = z ? YS : yOf(g * B[k]), ye = z ? YS : yOf(f * 0.998), es = sc(ye);
+            return { n: D[k], v: z ? '기권' : v.toLocaleString(),
+              sx: r1(xc(k, YS)), ax: r1(xc(k, ya)), ay: r1(ya), as: r1(sc(ya) * 1000) / 1000, bx: r1(xc(k, yb)), by: r1(yb), bs: r1(sc(yb) * 1000) / 1000, ex: r1(xc(k, ye)), ey: r1(ye), es: r1(es * 1000) / 1000,
+              p0: poly(k, YS), pa: poly(k, ya), pb: poly(k, yb), pe: poly(k, ye), tr: p ? '#FFE600' : 'rgba(0,0,0,0.24)',
+              o: z ? 0.55 : 1, sk: z ? '#9A9A9A' : '#F2C9A1', sg: p ? '#0A0A0A' : z ? '#6E6E6E' : '#FFFFFF', tc: p ? '#FFE600' : z ? '#2A2A2A' : '#0A0A0A',
+              bob: z ? '' : p ? 'r7win' : 'r7bob', lgA: z ? '' : 'r7lgA', lgB: z ? '' : 'r7lgB', amA: z ? '' : p ? 'r7upA' : 'r7amA', amB: z ? '' : p ? 'r7upB' : 'r7amB', rA: p ? 'rotate(135deg)' : 'none', rB: p ? 'rotate(-135deg)' : 'none',
+              lx: r1(xc(k, ye + 20 * es) - 45), ly: Math.round(ye + 7 * es), lf: r1(19 * es), lc: p ? '#0A0A0A' : z ? '#8A8A8A' : '#FFFFFF', ld: 3650 + k * 60 };
+          }),
+          r7cf: Array.from({ length: ti === 2 ? 0 : 36 }, (_, k) => ({ x: (k * 71) % 385, w: 6 + (k * 5) % 7, c: ['#FFE600', '#FFFFFF', '#5CC8FF', '#FF5FA2', '#2EE66B'][k % 5], dl: 3700 + (k * 97) % 900, du: 2000 + (k * 131) % 1400 }))
+        };
+      })(),
+      ...(() => {
+        const max = Math.max(...Y), b = Y.indexOf(max), dt = new Date(Date.UTC(2026, 0, 1 + b)), step = 2300 / Y.length, day = dt.getUTCDate(), n = Math.min(4, day - 1);
+        const G = ['#1C1C1C', '#14532A', '#1B8A40', '#25B856', '#2EE66B'], lv = LV, gap = Math.round(1440 / Math.max(1, max));
+        const hotX = 14 + (b % 14) * 26, hotY = 72 + Math.floor(b / 14) * 26, bw = 346 / Y.length, r1 = (x) => Math.round(x * 10) / 10, mid = r1(22 + b * bw + bw / 2);
+        return {
+          hotB, grass: Y.map((v, k) => ({ c: k === b ? 'transparent' : G[lv(v)], d: Math.round(250 + k * step) })),
+          hotX, hotY, hotDl: Math.round(250 + b * step), hotCx: hotX + 11.5, hotCy: hotY + 11.5,
+          hotM: dt.getUTCMonth() + 1, hotD: day, hotC: roll(max, 5600, 900),
+          hotSay: max >= 48 ? '안 자고 해도 ' + gap + '분에 한 번.' : max >= 2 * T / ACT ? '평소의 ' + Math.round(max / (T / ACT)) + '배.' : '평소보다 조금 더.',
+          hotPages: Array.from({ length: n }, (_, k) => ({ d: day - n + k, dl: 4550 + k * 170, z: 10 - k })),
+          hotBars: 'M0 72' + Y.map((v, k) => `L${r1(k * bw + bw / 2)} ${r1(72 - (k === b ? 0 : v / Math.max(1, max) * 72))}`).join('') + 'L346 72Z',
+          hotSpL: r1(mid - 1.5), hotMkL: r1(mid - 7)
+        };
+      })(),
+      ...(() => {
+        const top = A[0][1], rest = Math.max(0, T - top), named = A.slice(1).reduce((x, r) => x + r[1], 0), nm = A[0][0];
+        const sh = rest <= 0 ? 'O' : Math.abs(top - rest) / T < 0.03 ? 'E' : top > rest ? 'L' : 'R';
+        const k = 184 / Math.max(top, rest, 1), r1 = (x) => Math.round(x * 10) / 10;
+        const sl = A.slice(1).map((r) => [r[0], r[1]]).concat(rest - named > 0 ? [['', rest - named]] : []).filter((r) => r[1] > 0).sort((x, y) => y[1] - x[1]);
+        const step = sl.length > 1 ? 1200 / (sl.length - 1) : 0;
+        let acc = 0;
+        const rb = sl.map(([n, v], i) => { const h = r1(v * k); acc += h; return { y: r1(-acc), h, n: h >= 22 ? n : '', lb: Math.round((h - 13) / 2), dl: Math.round(1000 + i * step - 400) }; });
+        let cut = nm.search(/[-_]/);
+        if (cut < 0) { const m = nm.match(/[a-z][A-Z]/); cut = m ? m.index + 1 : Math.ceil(nm.length / 2); } else cut += 1;
+        const land = sh === 'O' ? 1600 : 3000, lh = Math.max(24, r1(top * k)), one = nm.length <= 7 || lh < 64, n1 = one ? nm : nm.slice(0, cut), n2 = one ? '' : nm.slice(cut);
+        const nf = Math.max(9, Math.floor(Math.min(28, 98 / (Math.max(n1.length, n2.length) * 0.6), one ? lh - 14 : 99)));
+        const rad = (d) => d * Math.PI / 180, R = 60, cx = 195, cy = 470, P = (d, r) => (cx + r * Math.sin(rad(d))).toFixed(1) + ' ' + (cy - r * Math.cos(rad(d))).toFixed(1);
+        let gauge = 'M' + P(-26, R) + 'A' + R + ' ' + R + ' 0 0 1 ' + P(26, R);
+        [-20, -10, 0, 10, 20].forEach((d) => { gauge += 'M' + P(d, R) + 'L' + P(d, R - (d === 0 ? 11 : 7)); });
+        const T9 = { O: ['올해는', '이것 하나였습니다.'], E: ['나머지와', '똑같이 했습니다.'], L: ['나머지를 다 합쳐도', '이게 더 무겁습니다.'], R: [(U.repoN || A.length) + '곳에', '나눠 했습니다.'] }[sh];
+        return {
+          s9gauge: gauge, s9bm: 's9bm' + sh, s9pr: 's9pr' + sh, s9pl: 's9pl' + sh,
+          s9ly: -lh, s9lh: lh, s9ld: land - 440, s9n1: n1, s9n2: n2, s9nf: nf,
+          s9lnY: Math.round(-lh - 50), s9lnD: land + 50, s9lv: top.toLocaleString(),
+          s9rb: rb, s9hasR: rest > 0, s9rnY: Math.round(-acc - 50), s9rv: rest.toLocaleString(),
+          s9t1: T9[0], s9t2: T9[1], s9d1: sh === 'O' ? 2600 : 4850, s9d2: sh === 'O' ? 2800 : 5050
+        };
+      })(),
+      ...(() => {
+        // 줄 수를 모르면(머지만, 줄 수 없이 받은 커밋만) 제일 큰 커밋을 고를 수 없다. 가장 최근 커밋을 숫자 없이 보인다
+        const last = this.src().T.commits[0], nums = !!U.big, g = U.big || (last ? [last[0], last[1], 0, 0] : ['', '', 0, 0]);
+        const sa = '+' + g[2].toLocaleString(), sd = '−' + g[3].toLocaleString(), len = Math.max(sa.length, sd.length), q = Math.round(g[2] / Math.max(1, g[2] + g[3]) * 5);
+        return { bgT1: nums ? '올해 제일 큰' : '가장 최근', bgT2: '커밋.', bgNums: nums, bgH: g[0].slice(0, 7), bgM: g[1], bgMf: g[1].length <= 24 ? 34 : g[1].length <= 48 ? 28 : 23, bgA: '+' + roll(g[2], 2200, 900), bgD: '−' + roll(g[3], 2500, 700), bgFs: Math.min(132, Math.floor(360 / (len * 0.6))), bgSq: Array.from({ length: 5 }, (_, i) => ({ c: i < q ? '#0A0A0A' : '#FFFFFF', dl: 3000 + i * 80 })) };
+      })(),
+      ...(() => {
+        const mx = Math.max(...Y), b = Y.indexOf(mx), dt = new Date(Date.UTC(2026, 0, 1 + b)), G = ['#1C1C1C', '#14532A', '#1B8A40', '#25B856', '#2EE66B'];
+        const fz = (v) => { const e = [...v].reduce((n, ch) => n + (/[가-힣]/.test(ch) ? 0.94 : ch === ' ' ? 0.3 : 0.6), 0); return Math.max(14, Math.min(30, Math.floor(150 / e))); };
+        const R = [['커밋', T.toLocaleString() + '번'], ['커밋한 날', ACT + '일'], ['제일 긴 연속', STK + '일'], ['제일 바빴던 날', (dt.getUTCMonth() + 1) + '월 ' + dt.getUTCDate() + '일'], ['주로 쓴 언어', U.langs.length ? U.langs[0][0] : '알 수 없음'], ['제일 많이 한 곳', A[0][0]], ['손이 바쁜 시간', pk + '시'], ['AI 공저', AI4.k < 6 ? AI4.pct + '%' : '없음']];
+        return { cdL: U.login, cdG: Y.map((v, i) => ({ c: G[LV(v)], d: 400 + Math.round(i * 2.2) })), cdR: R.map(([x, v], i) => ({ a: x, b: v, fs: fz(v), d: 1300 + i * 90 })) };
+      })(),
+      noLang: !U.langs.length,
+      langs: (() => {
+        const src = U.langs.slice(0, 8), sum = src.reduce((x, l) => x + l[1], 0) || 1, lum = (c) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000; };
+        const hs8 = src.map((l) => Math.max(24, Math.round(l[1] / sum * 844))); hs8[0] -= hs8.reduce((x, y) => x + y, 0) - 844;
+        const TT = ['모국어', '제1외국어', '제2외국어'];
+        return src.map(([n, v, bg, fg0], i) => {
+          const h = hs8[i], fg = fg0 || (lum(bg) > 124 ? '#0A0A0A' : '#FFFFFF'), to = i === 0 ? 70 : 10, len = Math.max(1, n.length), tall = h >= 110, mid = !tall && h >= 60;
+          const fs = Math.max(8, Math.floor(Math.min(tall ? 78 : mid ? 46 : Math.min(40, (h - 4) / 0.8 * 0.75), 362 / (len * 0.56), tall ? h * 0.45 : 999)));
+          const ps = Math.floor(tall ? Math.min(64, h * 0.2) : mid ? Math.min(26, h * 0.32) : Math.min(22, (h - 6) / 0.8 * 0.7));
+          const lab = i < 3 && (tall || mid);
+          return { n, h, bg, fg, fs, x: 14, y: tall ? Math.round(h * 0.06) + 6 : mid ? 10 : Math.round((h - fs * 0.8) / 2), ps, py: tall ? h - to - Math.round(ps * 0.8) : mid ? 12 : Math.round((h - ps * 0.8) / 2), t: lab ? TT[i] : '', ts: lab ? Math.floor(tall ? Math.min(52, h * 0.15) : 16) : 12, ty: to, dl: 200 + i * 160, p: n ? (v * ez(cl((st - 300 - i * 160) / 1200))).toFixed(1) + '%' : '' };
+        });
+      })(),
+      notLast: s.i < N - 1,
+      openStory: () => { if (this.reduced()) { this.setState({ screen: 'story', i: 0, st: 0, au: 0 }); return; } this.setState({ glitch: true }); this.gt = setTimeout(() => this.setState({ screen: 'story', i: 0, st: 0, au: 0, glitch: false }), 820); },
+      next: () => this.solo ? this.replay() : s.i === 0 && !ran ? go() : this.setState({ i: Math.min(N - 1, s.i + 1), st: 0, au: 0 }),
+      prev: () => this.solo ? this.replay() : this.setState({ i: Math.max(0, s.i - 1), st: 0, au: 0 }),
+      togglePause: () => this.solo ? this.replay() : this.setState({ paused: !s.paused }),
+      pauseLabel: this.solo || s.paused ? '재생' : '정지',
+      pauseIcon: this.solo || s.paused ? 'M4 2l12 7-12 7z' : 'M3 2h4v14H3zM11 2h4v14h-4z',
+      restart: () => this.setState({ screen: 'start', ran: false, i: 0, st: 0, au: 0, pos: 0, boot: 0, asking: false })
+    };
+    for (let k = 0; k < N; k++) out['s' + k] = story && s.i === k;
+    return out;
+  }
+}
+</script>
+</body>
+</html>
