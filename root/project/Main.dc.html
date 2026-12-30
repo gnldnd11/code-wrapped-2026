@@ -255,14 +255,13 @@ body{margin:0;background:#000}
 <div style="position: absolute; left: 0; right: 0; top: 340px; padding: 20px 24px; background: #0A0A0A; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 50px; line-height: 1.24; white-space: nowrap">몇 줄인지는<br>못 셌습니다.</div>
 </sc-if>
 <sc-if value="{{ beatB }}" hint-placeholder-val="{{ false }}">
-<div class="slam" style="position: absolute; inset: 0; background: #FFE600; color: #0A0A0A; overflow: hidden">
-<div style="position: absolute; left: 24px; top: 84px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 76px; line-height: 1; white-space: nowrap"><span class="m"><span class="wu" style="animation-delay: .15s">{{t3a}}</span></span></div>
-<div style="position: absolute; left: -14px; top: 176px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: {{t3fs}}px; line-height: 0.8; letter-spacing: -0.09em; white-space: nowrap">{{t3n}}</div>
-<div style="position: absolute; right: 24px; top: 490px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 112px; line-height: 1; white-space: nowrap"><span class="m"><span class="wu" style="animation-delay: .35s">줄.</span></span></div>
-<div style="position: absolute; left: 24px; bottom: 56px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{t3bf}}px; line-height: 1.24; white-space: nowrap">
-<span class="m"><span class="wu" style="animation-delay: 1.1s">{{t3c}}</span></span>
-<span class="m"><span class="wu" style="animation-delay: 1.3s">{{t3b}}</span></span>
+<div class="slam" style="position: absolute; left: 0; right: 0; top: 0; height: 422px; background: #FFE600; color: #0A0A0A; overflow: hidden; box-sizing: border-box; padding: 60px 20px 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; animation-delay: 0s">
+<div style="height: {{t3h}}px; margin-left: -0.04em; font-size: {{t3f}}px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.07em; white-space: nowrap"><span class="m" style="padding: 0; transform: scaleY({{t3k}}); transform-origin: 0 0"><span class="wu" style="animation-delay: .15s">{{t3a}}</span></span></div>
+<div style="font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 58px; line-height: 1.1; white-space: nowrap"><span class="m"><span class="wu" style="animation-delay: .3s">줄 썼고</span></span></div>
 </div>
+<div class="slam" style="position: absolute; left: 0; right: 0; top: 422px; bottom: 0; background: #0A0A0A; color: #FFFFFF; overflow: hidden; box-sizing: border-box; padding: 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 16px; animation-delay: .7s">
+<div style="height: {{t3h}}px; margin-left: -0.04em; font-size: {{t3f}}px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.07em; white-space: nowrap"><span class="m" style="padding: 0; transform: scaleY({{t3k}}); transform-origin: 0 0"><span class="wu" style="animation-delay: .85s">{{t3d}}</span></span></div>
+<div style="font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 58px; line-height: 1.1; white-space: nowrap"><span class="m"><span class="wu" style="animation-delay: 1s">줄 지웠습니다.</span></span></div>
 </div>
 </sc-if>
 </div>
@@ -716,18 +715,13 @@ class Component extends DCLogic {
     const weekend = Y.reduce((x, v, k) => x + ((k + 3) % 7 >= 5 ? v : 0), 0);
     return [['night_owl', r(night, sum(H))], ['weekend_warrior', r(weekend, sum(Y))], ['ai_pair', U.ai ? r(U.ai.pct, 100) : 0], ['rest_day', r(Y.filter((v) => v === 0).length, Y.length)], ['cleanup_crew', r(U.del, U.add)]];
   }
-  // 3장 슬램 문구. "1분에 N줄" 과 쓴 줄, 지운 줄. 일한 시간은 커밋한 날마다 8시간으로 본다.
-  // 1분에 한 줄이 안 되면 한 줄이 넘을 때까지 10분, 1시간, 하루로 늘린다
-  lineCopy(U, roll) {
-    const fs = (t) => Math.min(372, Math.floor(394 / (t.length * 0.53)));
-    const wide = (t) => [...t].reduce((n, ch) => n + (/[0-9]/.test(ch) ? 0.58 : /[,. ]/.test(ch) ? 0.3 : 0.92), 0);
-    const say = (a, b) => ({ t3c: a, t3b: b, t3bf: Math.min(50, Math.floor(342 / Math.max(wide(a), wide(b)))) });
-    const del = U.del.toLocaleString() + '줄 지웠습니다.';
-    if (!U.add) return { t3a: '지운 줄은', t3n: roll(U.del, 3050, 700), t3fs: fs(U.del.toLocaleString()), ...say('', '쓴 줄은 없습니다.') };
-    const perMin = U.add / (Math.max(1, U.Y.filter((v) => v > 0).length) * 480);
-    const [unit, min] = [['1분에', 1], ['10분에', 10], ['1시간에', 60], ['하루에', 480]].find((q) => perMin * q[1] >= 1) || ['1년에', 0];
-    const n = min ? Math.round(perMin * min) : U.add;
-    return { t3a: unit, t3n: roll(n, 3050, 700), t3fs: fs(n.toLocaleString()), ...say(U.add.toLocaleString() + '줄 썼고', U.del ? del : '지운 줄은 없습니다.') };
+  // 3장 슬램. 쓴 줄 수와 지운 줄 수를 같은 크기로 화면 폭(350px)에 채운다.
+  // 자릿수가 많으면 폭 때문에 글자가 낮아지므로 위아래로 1.9배까지 늘려 숫자 키를 맞춘다. ADV 는 글꼴(Space Grotesk 700)의 0~9 폭
+  lineCopy(U) {
+    const t3a = U.add.toLocaleString(), t3d = U.del.toLocaleString(), ADV = [0.648, 0.452, 0.594, 0.608, 0.636, 0.6, 0.618, 0.554, 0.6, 0.618];
+    const wide = (t) => [...t].reduce((n, ch) => n + (ch === ',' ? 0.294 : ADV[ch]) - 0.07, 0);
+    const t3f = Math.min(200, Math.floor(350 / Math.max(wide(t3a), wide(t3d)))), t3k = Math.max(1, Math.min(1.9, 150 / (0.714 * t3f)));
+    return { t3a, t3d, t3f, t3k: t3k.toFixed(3), t3h: Math.round(t3f * t3k) };
   }
   dur(i) { return i === 0 ? 2700 : i === 2 ? 7000 : i === 3 ? 9000 : i === 4 || i === 9 ? 6500 : i === 5 ? 9000 : i === 6 ? 8000 : i === 7 ? 8500 : i === 8 ? 7500 : 5000; }
   data() { return this.src().U; }
@@ -930,7 +924,7 @@ class Component extends DCLogic {
           cnt: del ? '−' + Math.round(U.del * y).toLocaleString() : '+' + Math.round(U.add * x).toLocaleString(),
           cntBg: del ? '#FFFFFF' : '#0A0A0A', cntFg: del ? '#0A0A0A' : '#FFE600',
           // 줄 수를 모르면(U.big 이 없다. 수집기가 줄 수를 못 받으면 0 으로 접는다) 10장처럼 숫자를 빼고 슬램을 내지 않는다
-          t3nums: !!U.big, t3none: !U.big, beatB: st >= 2900 && !!U.big, ...this.lineCopy(U, roll)
+          t3nums: !!U.big, t3none: !U.big, beatB: st >= 2900 && !!U.big, ...this.lineCopy(U)
         };
       })(),
       ...(() => {

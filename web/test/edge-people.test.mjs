@@ -105,15 +105,15 @@ test('10장: 줄 수를 모르면(제일 큰 커밋 없음) 숫자 없이 가장
   assert.equal(v.bgT1, '올해 제일 큰');
 });
 
-test('3장: 1분에 몇 줄, 쓴 줄, 지운 줄', () => {
+test('3장: 쓴 줄 수와 지운 줄 수만', () => {
   /** @param {Partial<RawCommit>} over */
-  const say = (over) => { const v = storyAt(person({ commits: days(30, over) }), 2, 9000); return [v.t3a, v.t3n, v.t3c, v.t3b]; };
-  assert.deepEqual(say({ additions: 1000, deletions: 7 }), ['1분에', '2', '30,000줄 썼고', '210줄 지웠습니다.'], '30,000 ÷ (30일 × 480분)');
-  assert.deepEqual(say({ additions: 100 }), ['10분에', '2', '3,000줄 썼고', '60줄 지웠습니다.'], '1분에 한 줄이 안 되면 10분');
-  assert.deepEqual(say({}), ['1시간에', '1', '300줄 썼고', '60줄 지웠습니다.'], '10분에 한 줄이 안 되면 1시간');
-  assert.deepEqual(say({ additions: 3 }), ['하루에', '3', '90줄 썼고', '60줄 지웠습니다.'], '1시간에 한 줄이 안 되면 하루');
-  assert.deepEqual(say({ deletions: 0 }), ['1시간에', '1', '300줄 썼고', '지운 줄은 없습니다.']);
-  assert.deepEqual(say({ additions: 0, deletions: 5 }), ['지운 줄은', '150', '', '쓴 줄은 없습니다.'], '쓴 줄 없이 지우기만');
+  const say = (over) => { const v = storyAt(person({ commits: days(30, over) }), 2, 9000); return [v.t3a, v.t3d]; };
+  assert.deepEqual(say({ additions: 1000, deletions: 7 }), ['30,000', '210']);
+  assert.deepEqual(say({ deletions: 0 }), ['300', '0']);
+  assert.deepEqual(say({ additions: 0, deletions: 5 }), ['0', '150'], '쓴 줄 없이 지우기만');
+  const c = new Base({}), size = (/** @type {number} */ add, /** @type {number} */ del) => c.lineCopy({ add, del });
+  assert.equal(size(7, 0).t3f, 200, '한 자리여도 반쪽 화면을 넘지 않는다');
+  assert.ok(size(12345678, 9876543).t3f < size(182340, 141920).t3f, '자릿수가 많으면 글자를 줄여 폭에 맞춘다');
   const known = storyAt(person({ commits: days(30) }), 2, 9000);
   assert.equal(known.t3nums, true);
   assert.equal(known.beatB, true);
