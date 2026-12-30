@@ -123,6 +123,18 @@ test('3장: 1분에 몇 줄, 쓴 줄, 지운 줄', () => {
   assert.equal(none.fg, '#FFFFFF', '슬램이 없으니 어두운 바탕의 글자색');
 });
 
+test('기록이 적거나 고른 사람에게 틀린 말을 하지 않는다', () => {
+  const at = (/** @type {RawCommit[]} */ commits, /** @type {number} */ i) => storyAt(person({ commits }), i, 9000);
+  const [one] = days(1), flat = days(30);
+  assert.equal(at([one], 1).p59, '1', '하루만 해도 0% 로 보이지 않는다');
+  assert.equal(at([one], 7).hotSay, '이날 하루뿐.');
+  assert.equal(at(flat, 7).hotSay, '커밋한 날마다 1번씩.', '날마다 같으면 평소보다 더라고 하지 않는다');
+  assert.equal(at([...flat, ...Array.from({ length: 5 }, () => ({ ...one, oid: 'x' + ++seq + 'deadbeef' }))], 7).hotSay, '평소의 5배.');
+  const tie = [0, 1].map((k) => ({ ...one, oid: 'tie' + k + 'deadbeef', authoredDate: new Date(2026, 5, 1 + k, 12).toISOString() }));
+  assert.equal(at(tie, 6).r7t2, '사진 판독 중.', '공동 1등이면 한 요일을 뽑지 않는다');
+  assert.equal(storyAt(PEOPLE['줄 수 없음'](), 2, 9000).t3none, true, '줄 수를 모르면 모른다고 말한다');
+});
+
 test('TODO 규칙: 수집기(todoLine)와 본편(todoRows)이 같은 메시지를 같게 가른다', () => {
   const c = new Base({});
   const msgs = ['TODO: 캐시', 'fix: hotfix 반영', 'Hotfix!', 'chore: 임시 우회', '임시: 로그 추가', '(임시) 막음', 'XXX 확인', 'hack: 우회', 'feat: todo-list',

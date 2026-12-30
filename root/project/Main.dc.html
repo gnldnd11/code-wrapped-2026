@@ -251,6 +251,9 @@ body{margin:0;background:#000}
 <sc-if value="{{ t3nums }}" hint-placeholder-val="{{ true }}">
 <div style="position: absolute; left: 0; right: 0; top: 340px; height: 132px; background: {{cntBg}}; color: {{cntFg}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; letter-spacing: -0.06em; white-space: nowrap">{{cnt}}</div>
 </sc-if>
+<sc-if value="{{ t3none }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 340px; padding: 20px 24px; background: #0A0A0A; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 50px; line-height: 1.24; white-space: nowrap">몇 줄인지는<br>못 셌습니다.</div>
+</sc-if>
 <sc-if value="{{ beatB }}" hint-placeholder-val="{{ false }}">
 <div class="slam" style="position: absolute; inset: 0; background: #FFE600; color: #0A0A0A; overflow: hidden">
 <div style="position: absolute; left: 24px; top: 84px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 76px; line-height: 1; white-space: nowrap"><span class="m"><span class="wu" style="animation-delay: .15s">{{t3a}}</span></span></div>
@@ -388,23 +391,26 @@ body{margin:0;background:#000}
 <circle cx="{{sunX}}" cy="{{sunY}}" r="40" fill="#FFD84D"></circle>
 <circle cx="{{moonX}}" cy="{{moonY}}" r="32" fill="#F4F1DE"></circle><circle cx="{{moonC}}" cy="{{moonY}}" r="27" fill="{{sky}}"></circle>
 </svg>
-<div style="position: absolute; left: 16px; top: 88px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 122px; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; white-space: nowrap">{{clock}}</div>
+<div style="position: absolute; left: 22px; top: 78px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 35px; line-height: 1; white-space: nowrap">커밋이 제일 많은 시간</div>
+<div style="position: absolute; left: 16px; top: 130px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 122px; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; white-space: nowrap">{{clock}}</div>
 <div aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 0; height: 470px; display: flex; align-items: flex-end; gap: 3px">
 <sc-for list="{{ skyBars }}" as="b" hint-placeholder-count="24"><div style="flex: 1; height: {{b.h}}px; background: {{b.c}}"></div></sc-for>
 </div>
 <div aria-hidden="true" style="position: absolute; left: {{eatL}}px; width: {{eatW}}px; height: {{eatH}}px; bottom: 0; background: {{hourBg}}; opacity: {{eatO}}; transition: height .28s cubic-bezier(.7,0,.2,1), left .3s cubic-bezier(.8,0,.2,1) .24s, width .3s cubic-bezier(.8,0,.2,1) .24s"></div>
 <sc-if value="{{ hourB }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; color: {{hourFg}}">
-<div class="drop" style="position: absolute; left: 4px; top: 92px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 290px; line-height: 0.82; letter-spacing: -0.08em; white-space: nowrap">{{peakH}}</div>
-<div style="position: absolute; right: 20px; top: 348px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 84px; line-height: 1"><span class="m"><span class="wu" style="animation-delay: .25s">시</span></span></div>
-<div style="position: absolute; left: 22px; top: 462px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{hourFs}}px; line-height: 1.2; white-space: nowrap">
+<div style="position: absolute; left: 22px; top: 78px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 35px; line-height: 1; white-space: nowrap">커밋이 제일 많은 시간</div>
+<div class="drop" style="position: absolute; left: 4px; top: 138px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 290px; line-height: 0.82; letter-spacing: -0.08em; white-space: nowrap">{{peakH}}</div>
+<div style="position: absolute; right: 20px; top: 384px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: 84px; line-height: 1"><span class="m"><span class="wu" style="animation-delay: .25s">시</span></span></div>
+<div style="position: absolute; left: 22px; top: 486px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{hourFs}}px; line-height: 1.2; white-space: nowrap">
 <span class="m"><span class="wu" style="animation-delay: .6s">{{hourT1}}</span></span>
 <span class="m"><span class="wu" style="animation-delay: 1.3s"><span class="pk" style="animation-delay: 1.6s; background-image: linear-gradient({{hourFg}}, {{hourFg}}); color: {{hourAc}}">{{hourT2}}</span></span></span>
 </div>
-<div aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 60px; height: 150px; display: flex; align-items: flex-end; gap: 3px">
+<div aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 60px; height: 126px; display: flex; align-items: flex-end; gap: 3px">
 <sc-for list="{{ bars24 }}" as="b" hint-placeholder-count="24"><div class="gy" style="flex: 1; height: {{b.h}}px; background: {{b.c}}; animation-delay: {{b.dl}}ms"></div></sc-for>
 </div>
-<div style="position: absolute; left: 18px; right: 18px; bottom: 36px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+<div class="fi" style="position: absolute; {{hourNx}}; bottom: 192px; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 17px; line-height: 1; white-space: nowrap; animation-delay: 1.1s">{{hourN}}번</div>
+<div style="position: absolute; left: 18px; right: 18px; bottom: 36px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>23시</span></div>
 </div>
 </sc-if>
 </div>
@@ -548,12 +554,12 @@ body{margin:0;background:#000}
 <sc-if value="{{ s10 }}" hint-placeholder-val="{{ false }}">
 <div class="sl" style="background: #0A0A0A; color: #FFFFFF; padding: 66px 26px 24px; display: flex; flex-direction: column">
 <div class="sw" style="background: #FF5FA2"></div>
-<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #2EE66B"><span>@{{cdL}}</span><span>2026</span></div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #2EE66B"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">@{{cdL}}</span><span style="flex: none; padding-left: 12px">2026</span></div>
 <div aria-hidden="true" style="margin-top: 14px; display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 2px">
 <sc-for list="{{ cdG }}" as="g" hint-placeholder-count="352"><div class="pop" style="aspect-ratio: 1; border-radius: 2px; background: {{g.c}}; animation-delay: {{g.d}}ms"></div></sc-for>
 </div>
 <div style="margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; row-gap: 14px">
-<sc-for list="{{ cdR }}" as="r" hint-placeholder-count="8"><div class="fi" style="border-top: 1.5px solid #2E2E2E; padding-top: 8px; animation-delay: {{r.d}}ms"><div style="font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 12px; color: #8A8A8A">{{r.a}}</div><div style="margin-top: 5px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{r.fs}}px; line-height: 1.1; white-space: nowrap">{{r.b}}</div></div></sc-for>
+<sc-for list="{{ cdR }}" as="r" hint-placeholder-count="8"><div class="fi" style="border-top: 1.5px solid #2E2E2E; padding-top: 8px; animation-delay: {{r.d}}ms"><div style="font-family: 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 12px; color: #8A8A8A">{{r.a}}</div><div style="margin-top: 3px; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: {{r.fs}}px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.b}}</div></div></sc-for>
 </div>
 <div style="flex-grow: 1"></div>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -845,6 +851,8 @@ class Component extends DCLogic {
     // 빈 값(커밋 0, 저장소 0)에서도 계산이 멈추지 않게 자리만 채운다. 이 자리는 장에 나오지 않는다
     const U = this.data(), Y = U.Y.length ? U.Y : [0], H = U.H, A = U.repos.length ? U.repos : [['', 0]];
     const T = Y.reduce((x, y) => x + y, 0) || 1, ACT = Y.filter((v) => v > 0).length || 1;
+    // 커밋한 날의 비율. 하루뿐이어도 0% 로, 하루라도 빠졌는데 100% 로 보이지 않게 한다
+    const actPct = ACT >= Y.length ? 100 : Math.min(99, Math.max(1, Math.round(ACT / Y.length * 100)));
     const STK = Y.reduce((m, v) => { const c = v > 0 ? m[0] + 1 : 0; return [c, Math.max(m[1], c)]; }, [0, 0])[1];
     const W = (() => { const w = [0, 0, 0, 0, 0, 0, 0]; Y.forEach((v, k) => { w[(k + 3) % 7] += v; }); return ['월', '화', '수', '목', '금', '토', '일'].map((d, k) => [d, w[k]]); })();
     const NZ = Y.filter((v) => v > 0).sort((x, y) => x - y), qq = (f) => NZ.length ? NZ[Math.min(NZ.length - 1, Math.floor(NZ.length * f))] : 1;
@@ -908,8 +916,8 @@ class Component extends DCLogic {
       ran, fillCls: ran ? 'fl' : '', runCls: ran ? 'rb on' : 'rb', run: go,
       y0: yr[0], y1: yr[1], y2: yr[2], y3: yr[3],
       cAll: roll(T, 100, 1300),
-      p59: roll(Math.round(ACT / Y.length * 100), 600, 1000),
-      grid59: Array.from({ length: 100 }, (_, k) => ({ c: k < Math.round(ACT / Y.length * 100) ? '#0A0A0A' : 'rgba(0,0,0,0.16)', dl: 500 + k * 9 })),
+      p59: roll(actPct, 600, 1000),
+      grid59: Array.from({ length: 100 }, (_, k) => ({ c: k < actPct ? '#0A0A0A' : 'rgba(0,0,0,0.16)', dl: 500 + k * 9 })),
       ...(() => { const q = STK >= 30 ? ['보셨나요?', '저의 ', STK + '일', ' 연속 커밋.'] : STK >= 2 ? ['제일 길게', '', STK + '일', ' 연속 커밋.'] : ['올해 커밋한 날', '', ACT + '일', '.']; return { t2a: q[0], t2b: q[1], t2n: q[2], t2c: q[3] }; })(),
       ...(() => {
         const x = Math.pow(cl((st - 250) / 1450), 1.8), y = cl((st - 1900) / 650), del = y > 0;
@@ -922,7 +930,7 @@ class Component extends DCLogic {
           cnt: del ? '−' + Math.round(U.del * y).toLocaleString() : '+' + Math.round(U.add * x).toLocaleString(),
           cntBg: del ? '#FFFFFF' : '#0A0A0A', cntFg: del ? '#0A0A0A' : '#FFE600',
           // 줄 수를 모르면(U.big 이 없다. 수집기가 줄 수를 못 받으면 0 으로 접는다) 10장처럼 숫자를 빼고 슬램을 내지 않는다
-          t3nums: !!U.big, beatB: st >= 2900 && !!U.big, ...this.lineCopy(U, roll)
+          t3nums: !!U.big, t3none: !U.big, beatB: st >= 2900 && !!U.big, ...this.lineCopy(U, roll)
         };
       })(),
       ...(() => {
@@ -950,15 +958,15 @@ class Component extends DCLogic {
           clock: String(Math.floor(t + 1e-6)).padStart(2, '0') + ':' + (back >= 1 ? '00' : String(Math.floor(t % 1 * 60)).padStart(2, '0')),
           skyBars: hs.map((v, k) => ({ h: run > k ? Math.max(5, Math.round(v / m24 * 380 * bk(cl((run - k) / 2.2)))) : 5, c: k === pk && st >= 3650 ? sk.ac : '#FFFFFF' })),
           eatO: eat ? 1 : 0, eatL: eat ? 0 : 18 + pk * (w + 0.125), eatW: eat ? 390 : 12, eatH: eat ? 844 : 380,
-          hourB: st >= 5050, peakH: String(pk), hourT1: sk.t1, hourT2: sk.t2, hourBg: sk.bg, hourAc: sk.ac, hourFg: sk.fg, hourFs: Math.min(52, Math.floor(346 / Math.max(em(sk.t1), em(sk.t2)))),
-          bars24: hs.map((v, k) => ({ h: Math.max(4, Math.round(v / m24 * 146)), c: k === pk ? sk.fg : sk.fg === '#FFFFFF' ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.3)', dl: 500 + k * 25 }))
+          hourN: max24.toLocaleString(), hourNx: pk < 12 ? 'left: ' + Math.round(18 + pk * 14.875) + 'px' : 'right: ' + Math.round(18 + (23 - pk) * 14.875) + 'px', hourB: st >= 5050, peakH: String(pk), hourT1: sk.t1, hourT2: sk.t2, hourBg: sk.bg, hourAc: sk.ac, hourFg: sk.fg, hourFs: Math.min(52, Math.floor(346 / Math.max(em(sk.t1), em(sk.t2)))),
+          bars24: hs.map((v, k) => ({ h: Math.max(4, Math.round(v / m24 * 122)), c: k === pk ? sk.fg : sk.fg === '#FFFFFF' ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.3)', dl: 500 + k * 25 }))
         };
       })(),
       ...(() => {
         const vs = { '월요일형': [1540, 1120, 980, 900, 720, 180, 210], '불금형': [620, 840, 910, 1080, 1620, 240, 160], '급행형': [310, 420, 2380, 510, 460, 120, 90], '고른형': [980, 1010, 1060, 990, 1030, 940, 970], '주말형': [260, 310, 290, 340, 480, 1720, 1510], '주말 0': [960, 1310, 1420, 1180, 1050, 0, 0] }[this.props.week] || W.map((q) => q[1]);
         const D = '월화수목금토일', max = Math.max(1, ...vs), min = Math.min(...vs), sum = vs.reduce((a, b) => a + b, 0) || 1, pk = vs.indexOf(max) < 0 ? 0 : vs.indexOf(max), d = D[pk];
         const P = [[d + '요일,', '독주입니다.'], ['주말은', '기권했습니다.'], ['1등 가리려고', '사진 판독 중.'], ['주말,', '역전승입니다.'], ['월요일,', '출발부터 1등.'], ['금요일,', '막판 스퍼트.'], [d + '요일에 제일', '많이 달렸습니다.']];
-        const ti = max / sum >= 0.3 && pk < 5 ? 0 : vs[5] + vs[6] === 0 ? 1 : min > 0 && max / min < 1.35 ? 2 : pk > 4 ? 3 : pk === 0 ? 4 : pk === 4 ? 5 : 6, T = P[ti];
+        const ti = vs.filter((v) => v === max).length > 1 ? 2 : max / sum >= 0.3 && pk < 5 ? 0 : vs[5] + vs[6] === 0 ? 1 : min > 0 && max / min < 1.35 ? 2 : pk > 4 ? 3 : pk === 0 ? 4 : pk === 4 ? 5 : 6, T = P[ti];
         const YT = 236, YB = 844, YS = 790, YF = 312, r1 = (n) => Math.round(n * 10) / 10;
         const Wd = (y) => 300 + (y - YT) * 100 / 608, xb = (b, y) => 195 + (b - 3.5) * Wd(y) / 7, xc = (k, y) => 195 + (k - 3) * Wd(y) / 7, sc = (y) => Wd(y) / Wd(YS);
         const yOf = (f) => YS - f * (YS - YF), poly = (k, yt) => `polygon(${r1(xb(k, yt) + 1.5)}px ${r1(yt)}px, ${r1(xb(k + 1, yt) - 1.5)}px ${r1(yt)}px, ${r1(xb(k + 1, YS) - 1.5)}px ${YS}px, ${r1(xb(k, YS) + 1.5)}px ${YS}px)`;
@@ -985,13 +993,14 @@ class Component extends DCLogic {
       })(),
       ...(() => {
         const max = Math.max(...Y), b = Y.indexOf(max), dt = new Date(Date.UTC(2026, 0, 1 + b)), step = 2300 / Y.length, day = dt.getUTCDate(), n = Math.min(4, day - 1);
-        const G = ['#1C1C1C', '#14532A', '#1B8A40', '#25B856', '#2EE66B'], lv = LV, gap = Math.round(1440 / Math.max(1, max));
+        const G = ['#1C1C1C', '#14532A', '#1B8A40', '#25B856', '#2EE66B'], lv = LV;
         const hotX = 14 + (b % 14) * 26, hotY = 72 + Math.floor(b / 14) * 26, bw = 346 / Y.length, r1 = (x) => Math.round(x * 10) / 10, mid = r1(22 + b * bw + bw / 2);
         return {
           hotB, grass: Y.map((v, k) => ({ c: k === b ? 'transparent' : G[lv(v)], d: Math.round(250 + k * step) })),
           hotX, hotY, hotDl: Math.round(250 + b * step), hotCx: hotX + 11.5, hotCy: hotY + 11.5,
           hotM: dt.getUTCMonth() + 1, hotD: day, hotC: roll(max, 5600, 900),
-          hotSay: max >= 48 ? '안 자고 해도 ' + gap + '분에 한 번.' : max >= 2 * T / ACT ? '평소의 ' + Math.round(max / (T / ACT)) + '배.' : '평소보다 조금 더.',
+          // 날마다 커밋 수가 같으면 더 바빴던 날이 없다. 그때 "평소보다" 라고 하지 않는다
+          hotSay: ACT === 1 ? '이날 하루뿐.' : max * ACT === T ? '커밋한 날마다 ' + max + '번씩.' : max >= 2 * T / ACT ? '평소의 ' + Math.round(max / (T / ACT)) + '배.' : '평소보다 조금 더.',
           hotPages: Array.from({ length: n }, (_, k) => ({ d: day - n + k, dl: 4550 + k * 170, z: 10 - k })),
           hotBars: 'M0 72' + Y.map((v, k) => `L${r1(k * bw + bw / 2)} ${r1(72 - (k === b ? 0 : v / Math.max(1, max) * 72))}`).join('') + 'L346 72Z',
           hotSpL: r1(mid - 1.5), hotMkL: r1(mid - 7)
@@ -1007,7 +1016,7 @@ class Component extends DCLogic {
         const rb = sl.map(([n, v], i) => { const h = r1(v * k); acc += h; return { y: r1(-acc), h, n: h >= 22 ? n : '', lb: Math.round((h - 13) / 2), dl: Math.round(1000 + i * step - 400) }; });
         let cut = nm.search(/[-_]/);
         if (cut < 0) { const m = nm.match(/[a-z][A-Z]/); cut = m ? m.index + 1 : Math.ceil(nm.length / 2); } else cut += 1;
-        const land = sh === 'O' ? 1600 : 3000, lh = Math.max(24, r1(top * k)), one = nm.length <= 7 || lh < 64, n1 = one ? nm : nm.slice(0, cut), n2 = one ? '' : nm.slice(cut);
+        const land = sh === 'O' ? 1600 : 3000, lh = Math.max(24, r1(top * k)), one = nm.length <= 7 || lh < 64, clip = (t) => t.length > 18 ? t.slice(0, 17) + '…' : t, n1 = clip(one ? nm : nm.slice(0, cut)), n2 = one ? '' : clip(nm.slice(cut));
         const nf = Math.max(9, Math.floor(Math.min(28, 98 / (Math.max(n1.length, n2.length) * 0.6), one ? lh - 14 : 99)));
         const rad = (d) => d * Math.PI / 180, R = 60, cx = 195, cy = 470, P = (d, r) => (cx + r * Math.sin(rad(d))).toFixed(1) + ' ' + (cy - r * Math.cos(rad(d))).toFixed(1);
         let gauge = 'M' + P(-26, R) + 'A' + R + ' ' + R + ' 0 0 1 ' + P(26, R);
@@ -1029,8 +1038,8 @@ class Component extends DCLogic {
       })(),
       ...(() => {
         const mx = Math.max(...Y), b = Y.indexOf(mx), dt = new Date(Date.UTC(2026, 0, 1 + b)), G = ['#1C1C1C', '#14532A', '#1B8A40', '#25B856', '#2EE66B'];
-        const fz = (v) => { const e = [...v].reduce((n, ch) => n + (/[가-힣]/.test(ch) ? 0.94 : ch === ' ' ? 0.3 : 0.6), 0); return Math.max(14, Math.min(30, Math.floor(150 / e))); };
-        const R = [['커밋', T.toLocaleString() + '번'], ['커밋한 날', ACT + '일'], ['제일 긴 연속', STK + '일'], ['제일 바빴던 날', (dt.getUTCMonth() + 1) + '월 ' + dt.getUTCDate() + '일'], ['주로 쓴 언어', U.langs.length ? U.langs[0][0] : '알 수 없음'], ['제일 많이 한 곳', A[0][0]], ['손이 바쁜 시간', pk + '시'], ['AI 공저', AI4.k < 6 ? AI4.pct + '%' : '없음']];
+        const fz = (v) => { const e = [...v].reduce((n, ch) => n + (/[가-힣]/.test(ch) ? 0.94 : ch === ' ' ? 0.3 : 0.6), 0); return Math.max(17, Math.min(30, Math.floor(150 / e))); };
+        const R = [['커밋', T.toLocaleString() + '번'], ['커밋한 날', ACT + '일'], ['제일 긴 연속', STK + '일'], ['제일 바빴던 날', (dt.getUTCMonth() + 1) + '월 ' + dt.getUTCDate() + '일'], ['주로 쓴 언어', U.langs.length ? U.langs[0][0] : '알 수 없음'], ['제일 많이 한 곳', A[0][0]], ['커밋이 제일 많은 시간', pk + '시'], ['AI 공저', AI4.k < 6 ? AI4.pct + '%' : '없음']];
         return { cdL: U.login, cdG: Y.map((v, i) => ({ c: G[LV(v)], d: 400 + Math.round(i * 2.2) })), cdR: R.map(([x, v], i) => ({ a: x, b: v, fs: fz(v), d: 1300 + i * 90 })) };
       })(),
       noLang: !U.langs.length,
@@ -1040,10 +1049,10 @@ class Component extends DCLogic {
         const TT = ['모국어', '제1외국어', '제2외국어'];
         return src.map(([n, v, bg, fg0], i) => {
           const h = hs8[i], fg = fg0 || (lum(bg) > 124 ? '#0A0A0A' : '#FFFFFF'), to = i === 0 ? 70 : 10, len = Math.max(1, n.length), tall = h >= 110, mid = !tall && h >= 60;
-          const fs = Math.max(8, Math.floor(Math.min(tall ? 78 : mid ? 46 : Math.min(40, (h - 4) / 0.8 * 0.75), 362 / (len * 0.56), tall ? h * 0.45 : 999)));
-          const ps = Math.floor(tall ? Math.min(64, h * 0.2) : mid ? Math.min(26, h * 0.32) : Math.min(22, (h - 6) / 0.8 * 0.7));
-          const lab = i < 3 && (tall || mid);
-          return { n, h, bg, fg, fs, x: 14, y: tall ? Math.round(h * 0.06) + 6 : mid ? 10 : Math.round((h - fs * 0.8) / 2), ps, py: tall ? h - to - Math.round(ps * 0.8) : mid ? 12 : Math.round((h - ps * 0.8) / 2), t: lab ? TT[i] : '', ts: lab ? Math.floor(tall ? Math.min(52, h * 0.15) : 16) : 12, ty: to, dl: 200 + i * 160, p: n ? (v * ez(cl((st - 300 - i * 160) / 1200))).toFixed(1) + '%' : '' };
+          const fs = Math.max(8, Math.floor(Math.min(tall ? 78 : mid ? 46 : Math.min(40, (h - 4) / 0.8 * 0.75), 362 / (len * 0.56), tall ? (h - to) * 0.45 : 999)));
+          const lab = i < 3 && (tall || mid), ts0 = tall ? Math.min(52, h * 0.15) : 16, ps0 = tall ? Math.min(64, h * 0.2) : mid ? Math.min(26, h * 0.32) : Math.min(22, (h - 6) / 0.8 * 0.7);
+          const fit = lab ? Math.min(1, 340 / (TT[i].length * 0.92 * ts0 + 3 * ps0)) : 1, ps = Math.floor(ps0 * fit), ts = Math.floor(ts0 * fit);
+          return { n, h, bg, fg, fs, x: 14, y: tall ? Math.round(h * 0.06) + 6 : mid ? 10 : Math.round((h - fs * 0.8) / 2), ps, py: tall ? h - to - Math.round(ps * 0.8) : mid ? 12 : Math.round((h - ps * 0.8) / 2), t: lab ? TT[i] : '', ts: lab ? ts : 12, ty: to, dl: 200 + i * 160, p: n ? (v * ez(cl((st - 300 - i * 160) / 1200))).toFixed(1) + '%' : '' };
         });
       })(),
       notLast: s.i < N - 1,
