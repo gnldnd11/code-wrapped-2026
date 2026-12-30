@@ -410,7 +410,7 @@ body{margin:0;background:#000}
 <sc-for list="{{ bars24 }}" as="b" hint-placeholder-count="24"><div class="gy" style="flex: 1; height: {{b.h}}px; background: {{b.c}}; animation-delay: {{b.dl}}ms"></div></sc-for>
 </div>
 <div class="fi" style="position: absolute; {{hourNx}}; bottom: 192px; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 17px; line-height: 1; white-space: nowrap; animation-delay: 1.1s">{{hourN}}번</div>
-<div style="position: absolute; left: 18px; right: 18px; bottom: 36px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>23시</span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 36px; height: 14px; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace; font-weight: 700; font-size: 12px; line-height: 14px; white-space: nowrap"><span style="position: absolute; left: 24px; transform: translateX(-50%)">0시</span><span style="position: absolute; left: 113px; transform: translateX(-50%)">6시</span><span style="position: absolute; left: 202px; transform: translateX(-50%)">12시</span><span style="position: absolute; left: 292px; transform: translateX(-50%)">18시</span><span style="position: absolute; left: 366px; transform: translateX(-50%)">23시</span></div>
 </div>
 </sc-if>
 </div>
