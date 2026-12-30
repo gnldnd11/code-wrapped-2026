@@ -46,7 +46,7 @@ test('authorizeUrl 에 PKCE 값이 다 실린다', () => {
   const u = new URL(authorizeUrl({ clientId: 'Iv1.x', redirectUri: 'http://localhost:5178/callback', state: 's1', challenge: 'c1' }));
   assert.equal(u.origin + u.pathname, 'https://github.com/login/oauth/authorize');
   assert.deepEqual(Object.fromEntries(u.searchParams), {
-    client_id: 'Iv1.x', redirect_uri: 'http://localhost:5178/callback', state: 's1', code_challenge: 'c1', code_challenge_method: 'S256',
+    client_id: 'Iv1.x', redirect_uri: 'http://localhost:5178/callback', state: 's1', code_challenge: 'c1', code_challenge_method: 'S256', prompt: 'select_account',
   });
 });
 

@@ -105,18 +105,15 @@ test('10장: 줄 수를 모르면(제일 큰 커밋 없음) 숫자 없이 가장
   assert.equal(v.bgT1, '올해 제일 큰');
 });
 
-test('3장: 지운 줄 문구는 자료가 말하는 것만', () => {
+test('3장: 1분에 몇 줄, 쓴 줄, 지운 줄', () => {
   /** @param {Partial<RawCommit>} over */
-  const say = (over) => { const v = storyAt(person({ commits: days(30, over) }), 2, 9000); return [v.t3a, v.t3n, v.t3s, v.t3b]; };
-  assert.deepEqual(say({}), ['쓴 줄의', '20', '%는', '다시 지웠습니다.']);
-  assert.deepEqual(say({ deletions: 0 }), ['지운 줄은', '0', '줄.', '없습니다.'], '지운 줄이 0 일 때만');
-  assert.deepEqual(say({ additions: 1000, deletions: 1 }), ['쓴 줄의', '1', '%', '미만을 지웠습니다.'], '0% 로 반올림돼도 지운 줄이 있으면 1% 미만');
-  assert.deepEqual(say({ additions: 1000, deletions: 7 }), ['쓴 줄의', '1', '%', '미만을 지웠습니다.'], '1% 가 안 되면 1% 미만');
-  assert.deepEqual(say({ additions: 0, deletions: 5 }), ['지운 줄은', '150', '줄.', '쓴 줄은 없습니다.'], '쓴 줄 없이 지우기만');
-  assert.deepEqual(say({ additions: 10, deletions: 25 }), ['쓴 줄의', '250', '%는', '지웠습니다.']);
-  assert.deepEqual(say({ additions: 1000, deletions: 996 }), ['쓴 줄의', '99', '%는', '다시 지웠습니다.'], '100% 가 안 되면 100 으로 올리지 않는다');
-  assert.deepEqual(say({ additions: 1000, deletions: 1000 }), ['쓴 줄의', '100', '%는', '지웠습니다.']);
-  assert.deepEqual(say({ additions: 1000, deletions: 1004 }), ['쓴 줄의', '100', '%는', '지웠습니다.'], '100% 를 넘으면 반올림 그대로');
+  const say = (over) => { const v = storyAt(person({ commits: days(30, over) }), 2, 9000); return [v.t3a, v.t3n, v.t3c, v.t3b]; };
+  assert.deepEqual(say({ additions: 1000, deletions: 7 }), ['1분에', '2', '30,000줄 썼고', '210줄 지웠습니다.'], '30,000 ÷ (30일 × 480분)');
+  assert.deepEqual(say({ additions: 100 }), ['10분에', '2', '3,000줄 썼고', '60줄 지웠습니다.'], '1분에 한 줄이 안 되면 10분');
+  assert.deepEqual(say({}), ['1시간에', '1', '300줄 썼고', '60줄 지웠습니다.'], '10분에 한 줄이 안 되면 1시간');
+  assert.deepEqual(say({ additions: 3 }), ['하루에', '3', '90줄 썼고', '60줄 지웠습니다.'], '1시간에 한 줄이 안 되면 하루');
+  assert.deepEqual(say({ deletions: 0 }), ['1시간에', '1', '300줄 썼고', '지운 줄은 없습니다.']);
+  assert.deepEqual(say({ additions: 0, deletions: 5 }), ['지운 줄은', '150', '', '쓴 줄은 없습니다.'], '쓴 줄 없이 지우기만');
   const known = storyAt(person({ commits: days(30) }), 2, 9000);
   assert.equal(known.t3nums, true);
   assert.equal(known.beatB, true);

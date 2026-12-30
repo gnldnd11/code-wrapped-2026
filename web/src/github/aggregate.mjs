@@ -50,6 +50,7 @@ import { weightLangs } from './langs.mjs';
  * @property {LangRow[]} langs
  * @property {null | { name: AiName, pct: number, days: number, night: number }} ai
  * @property {null | [string, string, number, number]} big
+ * @property {boolean} [topPrivate]  제일 많이 한 저장소가 비공개인가. 남에게 보일 그림에서 이름을 가린다
  */
 /**
  * @typedef {Object} PersonT
@@ -200,11 +201,13 @@ function buildU(input, rows, repos) {
   }
   const counts = countByRepo(rows);
   const named = repoRows(counts, repos);
+  const top = repos.find((r) => named[0] && [r.name, r.nameWithOwner].includes(named[0][0]) && counts.get(r.nameWithOwner) === named[0][1]);
   const langsByRepo = new Map(repos.filter((r) => r.langs).map((r) => [r.nameWithOwner, /** @type {RepoLangs} */ (r.langs)]));
   return {
     login: input.login, Y, H, repos: named, repoN: named.length, add, del,
     langs: weightLangs(langsByRepo, counts), ai: aiSummary(rows),
     big: big ? [big.oid.slice(0, 8), big.line, big.add, big.del] : null,
+    topPrivate: !!top && top.isPrivate,
   };
 }
 

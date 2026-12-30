@@ -308,7 +308,7 @@ test('결과 모양이 자료 계약과 같다(키·타입)', async () => {
   const gh = fakeGitHub({ repos: [repo('open', spread('o', 40, { message: 'fix: x\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' }))] });
   const p = await collect(TOKEN, { includePrivate: true, fetch: gh.fetch, now: NOW });
   assert.deepEqual(Object.keys(p).sort(), ['T', 'U']);
-  assert.deepEqual(Object.keys(p.U).sort(), ['H', 'Y', 'add', 'ai', 'big', 'del', 'langs', 'login', 'repoN', 'repos']);
+  assert.deepEqual(Object.keys(p.U).sort(), ['H', 'Y', 'add', 'ai', 'big', 'del', 'langs', 'login', 'repoN', 'repos', 'topPrivate']);
   assert.deepEqual(Object.keys(p.T).sort(), ['co', 'commits', 'login', 'partial', 'publicRepos', 'rate', 'repos', 'stop', 'today', 'todo', 'total']);
   assert.equal(p.U.login, 'me');
   assert.equal(p.T.publicRepos, 1);

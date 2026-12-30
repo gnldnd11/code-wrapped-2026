@@ -10,6 +10,8 @@
 
 export const DEMO_PEOPLE = ['주말 개발자', '회사원', '한 우물'];
 const YEAR = 2026;
+const LAST = 10; // 마지막 장(요약 카드)
+const TOP_REPO = '제일 많이 한 곳'; // 요약 카드에서 저장소 이름이 나오는 줄(본편 cdR 의 이름과 같아야 한다)
 const PHASES = /** @type {const} */ (['discover', 'history', 'langs']);
 const PHASE_LABEL = { discover: 'discover repos', history: 'read history', langs: 'count languages' };
 // 단계별 막대 몫. 시간 대부분은 history 가 쓴다(실연결 15초 중 대부분)
@@ -29,6 +31,8 @@ const PHASE_SHARE = { discover: 0.1, history: 0.8, langs: 0.1 };
  *   openInstall: () => Window | null,
  *   checkInstalls: (token: string, login: string) => Promise<Installs | null>,
  *   watchInstall: (a: { token: string, login: string, win: Window | null, base?: number, onDone: (why: 'installed' | 'timeout') => void }) => () => void,
+ *   drawCard: (card: import('./share.js').Card) => Promise<Blob>,
+ *   shareCard: (blob: Blob) => Promise<'shared' | 'cancel' | 'saved'>,
  * }} WebDeps
  * @typedef {{ ac: AbortController, last: Progress | null, frac: number, result: Promise<{ ok: true, v: Person } | { ok: false, e: any }> }} Job
  */
@@ -92,6 +96,7 @@ export function createWeb(Base, deps) {
     }
 
     resetFlow() {
+      /** @type {Promise<Blob> | null} */ this.card = null;
       /** @type {Person | null} */ this.person = null;
       /** @type {{ login: string, publicRepos: number } | null} */ this.head = null;
       this.token = '';
@@ -121,6 +126,32 @@ export function createWeb(Base, deps) {
     componentDidMount() {
       super.componentDidMount();
       if (!this.demo && deps.callback) this.handleCallback(deps.callback);
+    }
+
+    componentDidUpdate() {
+      super.componentDidUpdate();
+      // 마지막 장에 오면 그림을 미리 그려 둔다. 누른 뒤에 그리면 그사이 브라우저가 공유 창을 막을 수 있다
+      if (this.state.screen === 'story' && this.state.i === LAST && !this.card) this.prepareCard();
+    }
+
+    prepareCard() {
+      const v = this.vals, hide = this.src().U.topPrivate;
+      const rows = v.cdR.map((/** @type {{ a: string, b: string }} */ r) => [r.a, hide && r.a === TOP_REPO ? '비공개 저장소' : r.b]);
+      this.card = deps.drawCard({ login: v.cdL, cells: v.cdG.map((/** @type {{ c: string }} */ g) => g.c), rows });
+      this.card.catch(() => { this.card = null; }); // 다음에 누를 때 다시 그린다
+    }
+
+    async share() {
+      if (!this.card) this.prepareCard();
+      let label = '';
+      try {
+        if (await deps.shareCard(await this.card) === 'saved') label = '그림으로 저장했습니다';
+      } catch {
+        label = '다시 눌러 주세요';
+      }
+      if (!label) return;
+      this.setState({ shareLabel: label });
+      setTimeout(() => this.setState({ shareLabel: '' }), 2500);
     }
 
     componentWillUnmount() {
@@ -342,6 +373,9 @@ export function createWeb(Base, deps) {
 
     renderVals() {
       const v = super.renderVals();
+      this.vals = v;
+      v.share = () => this.share();
+      if (this.state.shareLabel) v.shareLabel = this.state.shareLabel;
       if (this.demo) return v;
       const toStart = v.restart;
       v.restart = () => { this.cancelFlow(); this.resetFlow(); this.dropToken(); this.answered = false; toStart(); };

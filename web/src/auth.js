@@ -20,9 +20,12 @@ export async function challengeOf(verifier) {
   return b64url(new Uint8Array(d));
 }
 
-/** @param {{ clientId: string, redirectUri: string, state: string, challenge: string }} a */
+/**
+ * prompt=select_account 가 없으면 GitHub 가 전에 허용한 계정으로 묻지 않고 돌려보내, 한 기기에서 다른 사람 것을 볼 수 없다.
+ * @param {{ clientId: string, redirectUri: string, state: string, challenge: string }} a
+ */
 export function authorizeUrl({ clientId, redirectUri, state, challenge }) {
-  const q = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri, state, code_challenge: challenge, code_challenge_method: 'S256' });
+  const q = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri, state, code_challenge: challenge, code_challenge_method: 'S256', prompt: 'select_account' });
   return AUTHORIZE + '?' + q.toString();
 }
 

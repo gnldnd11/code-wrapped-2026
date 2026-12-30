@@ -9,6 +9,7 @@ import * as auth from './auth.js';
 import { isAppSlug, installUrl, checkInstalls, watchInstall } from './install.js';
 import { showInstalled } from './installed.js';
 import { fitStage } from './stage.js';
+import { drawCard, shareCard } from './share.js';
 import { viewerHead, collect } from './github/collect.mjs';
 
 // vite.config 의 define 이 빌드 때 채운다. 둘 다 공개해도 되는 값이다(비밀값은 서버 함수에만 있다)
@@ -40,6 +41,8 @@ function mount() {
     openInstall: () => (INSTALL_HREF ? window.open(INSTALL_HREF, '_blank') : null),
     checkInstalls: (token, login) => checkInstalls({ token, login }),
     watchInstall: (a) => watchInstall(a),
+    drawCard: (card) => drawCard(card),
+    shareCard: (blob) => shareCard(blob),
   });
   const props = DEMO_PEOPLE.includes(demo) ? { who: demo } : {};
   // dev 에서만 헤드리스 시험이 컴포넌트를 잡을 수 있게 둔다. 빌드에서는 상수 false 로 접혀 지워진다.

@@ -508,3 +508,36 @@ test('오류 문구', () => {
   assert.equal(describeError({ kind: 'forbidden', status: 403, message: 'x' }).text, 'error · x');
   assert.equal(describeError(null).kind, 'error');
 });
+
+/** 마지막 장까지 간 웹앱. 그림과 공유는 가짜다. @param {'shared' | 'cancel' | 'saved'} how @param {boolean} topPrivate */
+function atLast(how, topPrivate) {
+  /** @type {any[]} */ const cards = [];
+  const Web = createWeb(Base, /** @type {any} */ ({ callback: null, drawCard: async (/** @type {any} */ c) => { cards.push(c); return 'png'; }, shareCard: async () => how }));
+  const web = new Web({ who: '회사원' });
+  const p = web.src();
+  p.U.topPrivate = topPrivate;
+  web.setState = (/** @type {any} */ s) => { web.state = { ...web.state, ...s }; };
+  web.state = { ...web.state, screen: 'story', i: 10, st: 9000, au: 9000 };
+  web.renderVals();
+  web.componentDidUpdate();
+  return { web, cards };
+}
+
+test('공유하기: 마지막 장에서 그림을 한 번만 그리고, 저장으로 끝났을 때만 버튼에 알린다', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  for (const [how, label] of /** @type {const} */ ([['shared', '공유하기'], ['cancel', '공유하기'], ['saved', '그림으로 저장했습니다']])) {
+    const { web, cards } = atLast(how, false);
+    web.componentDidUpdate();
+    await web.renderVals().share();
+    assert.equal(cards.length, 1, how);
+    assert.equal(web.renderVals().shareLabel, label, how);
+    t.mock.timers.tick(3000);
+    assert.equal(web.renderVals().shareLabel, '공유하기', how);
+  }
+});
+
+test('공유 그림: 제일 많이 한 곳이 비공개 저장소면 이름을 가린다', () => {
+  const top = (/** @type {boolean} */ pri) => atLast('shared', pri).cards[0].rows.find((/** @type {string[]} */ r) => r[0] === '제일 많이 한 곳');
+  assert.deepEqual(top(false), ['제일 많이 한 곳', 'api-server']);
+  assert.deepEqual(top(true), ['제일 많이 한 곳', '비공개 저장소']);
+});
